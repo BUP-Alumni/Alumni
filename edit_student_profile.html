@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Edit Profile - BUP Student Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Re-use styles from studentdetails.html */
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-size: 14px;
+            color: #2d3748;
+            background: url('Resources/sage.jpg') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.4;
+        }
+        header {
+            background-color: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 60;
+            padding: 0.75rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo-text {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #276749;
+            user-select: none;
+        }
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        nav ul li a {
+            color: #2f855a;
+            position: relative;
+            padding: 0.25rem 0;
+            transition: color 0.3s ease;
+            text-decoration: none;
+        }
+        nav ul li a:hover,
+        nav ul li a:focus {
+            color: #22543d;
+        }
+        nav ul li a::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -3px;
+            left: 0;
+            background-color: #22543d;
+            transition: width 0.3s ease;
+        }
+        nav ul li a:hover::after,
+        nav ul li a:focus::after {
+            width: 100%;
+        }
+        main {
+            flex-grow: 1;
+            max-width: 960px;
+            margin: 2.5rem auto 3rem;
+            background: rgba(255 255 255 / 0.9);
+            padding: 2rem 3rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            min-height: 60vh;
+        }
+        main h2 {
+            color: #276749;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .profile-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            color: #166534;
+            margin-bottom: 0.5rem;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #cbd5e0;
+            border-radius: 0.375rem;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+            font-size: 1rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #38a169; /* Green-500 */
+            box-shadow: 0 0 0 3px rgba(56, 161, 105, 0.4); /* Green-500 with 40% opacity */
+        }
+        /* Style for the Logout Button */
+        #logoutButton {
+            background-color: #dc2626;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.3s ease;
+            margin-left: 1rem;
+        }
+        #logoutButton:hover {
+            background-color: #b91c1c;
+        }
+        footer {
+            font-size: 0.85rem;
+            margin-top: auto;
+            padding: 1rem 1rem;
+            background-color: #276749;
+            color: white;
+            text-align: center;
+            user-select: none;
+        }
+        footer a svg {
+            fill: currentColor;
+            transition: color 0.3s ease;
+            margin: 0 0.5rem;
+            vertical-align: middle;
+        }
+        footer a:hover svg {
+            color: #9ae6b4;
+        }
+    </style>
+</head>
+<body class="font-sans">
+
+    <header>
+        <a href="index.html" aria-label="BUP Home" class="flex items-center space-x-2">
+            <img src="Resources/BUPLOGO.png" alt="BUP Logo" class="h-10 w-auto" />
+            <span class="logo-text">BUP Student Portal</span>
+        </a>
+        <nav aria-label="Student navigation">
+            <ul class="flex items-center">
+                <li><a href="studentdetails.html">My Profile</a></li>
+                <li><a href="student_events.html">Events</a></li>
+                <li><a href="mentorship_student.html">Mentorship</a></li>
+                <li><a href="bloodbank.html">Blood Bank</a></li>
+                <li><a href="livechat.html">Live Chatbox</a></li>
+                <li><button id="logoutButton" type="button">Logout</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        <div class="profile-card">
+            <h2 class="text-3xl font-bold text-center mb-6 text-green-800">Edit Profile</h2>
+            <form id="editProfileForm">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="bup_id">BUP ID</label>
+                    <input type="text" id="bup_id" name="bup_id" readonly class="bg-gray-100 cursor-not-allowed">
+                </div>
+                <div class="form-group">
+                    <label for="role">Role</label>
+                    <input type="text" id="role" name="role" readonly class="bg-gray-100 cursor-not-allowed">
+                </div>
+                <div class="form-group">
+                    <label for="department">Department</label>
+                    <input type="text" id="department" name="department">
+                </div>
+                <div class="form-group">
+                    <label for="batch">Batch</label>
+                    <input type="number" id="batch" name="batch">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="text" id="phone" name="phone">
+                </div>
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <input type="text" id="address" name="address">
+                </div>
+                <div class="form-group">
+                    <label for="religion">Religion</label>
+                    <input type="text" id="religion" name="religion">
+                </div>
+                <div class="form-group">
+                    <label for="bloodgroup">Blood Group</label>
+                    <select id="bloodgroup" name="bloodgroup">
+                        <option value="">Select Blood Group</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <select id="gender" name="gender">
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="facebook">Facebook Profile URL</label>
+                    <input type="url" id="facebook" name="facebook" placeholder="e.g., https://facebook.com/yourprofile">
+                </div>
+                <div class="form-group">
+                    <label for="instagram">Instagram Profile URL</label>
+                    <input type="url" id="instagram" name="instagram" placeholder="e.g., https://instagram.com/yourprofile">
+                </div>
+                <div class="form-group">
+                    <label for="linkedin">LinkedIn Profile URL</label>
+                    <input type="url" id="linkedin" name="linkedin" placeholder="e.g., https://linkedin.com/in/yourprofile">
+                </div>
+
+                <div class="text-center mt-8 flex justify-center gap-4">
+                    <button type="submit" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-6 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50">
+                        Save Changes
+                    </button>
+                    <button type="button" id="cancelEditBtn" class="bg-gray-400 hover:bg-gray-500 text-white font-bold py-2 px-6 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-gray-300 focus:ring-opacity-50">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center px-4">
+            <div class="flex space-x-6 mb-4 md:mb-0 items-center">
+                <a href="https://www.facebook.com/BUPOfficialPage/" aria-label="Facebook" class="hover:text-green-400 transition" target="_blank" rel="noopener">
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M22 12.07C22 6.5 17.5 2 12 2S2 6.5 2 12.07c0 5 3.66 9.13 8.44 9.9v-7h-2.54v-3h2.54v-2.29c0-2.5 1.5-3.88 3.77-3.88 1.09 0 2.23.2 2.23.2v2.46h-1.25c-1.23 0-1.61.76-1.61 1.54v1.87h2.74l-.44 3h-2.3v7c4.78-.77 8.44-4.9 8.44-9.9z"/></svg>
+                </a>
+                <a href="https://www.instagram.com/bup_uni/" aria-label="Instagram" class="hover:text-green-400 transition" target="_blank" rel="noopener">
+                    <svg class="w-6 h-6 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <rect x="3" y="3" width="18" height="18" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="18.5" cy="5.5" r="1.5" fill="none" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </a>
+                <a href="https://www.bup.edu.bd/" aria-label="BUP Official Website" class="hover:text-green-400 transition" target="_blank" rel="noopener">
+                    <svg class="w-6 h-6 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <path d="M2 12h20M12 2a15 15 0 010 20M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </a>
+            </div>
+            <p class="text-sm select-none">&copy; 2025 BUP Alumni. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const token = localStorage.getItem('token');
+            const editProfileForm = document.getElementById('editProfileForm');
+
+            // --- Authentication Check ---
+            if (!token) {
+                alert('You are not logged in. Redirecting to login page.');
+                window.location.href = 'index.html'; // Assuming index.html is your login page
+                return;
+            }
+
+            // --- Fetch Current Profile Data ---
+            try {
+                const response = await fetch('http://localhost:3000/api/me', {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    const userData = await response.json();
+                    console.log('Fetched user data for editing:', userData);
+
+                    // Pre-fill the form fields
+                    document.getElementById('name').value = userData.name || '';
+                    document.getElementById('bup_id').value = userData.bup_id || '';
+                    document.getElementById('role').value = userData.role || '';
+                    document.getElementById('department').value = userData.department || '';
+                    document.getElementById('batch').value = userData.batch || '';
+                    document.getElementById('email').value = userData.email || '';
+                    document.getElementById('phone').value = userData.phone || '';
+                    document.getElementById('address').value = userData.address || '';
+                    document.getElementById('religion').value = userData.religion || '';
+                    document.getElementById('bloodgroup').value = userData.bloodgroup || '';
+                    document.getElementById('gender').value = userData.gender || '';
+                    document.getElementById('facebook').value = userData.facebook || '';
+                    document.getElementById('instagram').value = userData.instagram || '';
+                    document.getElementById('linkedin').value = userData.linkedin || '';
+
+                } else if (response.status === 401 || response.status === 403) {
+                    alert('Session expired or invalid token. Please log in again.');
+                    localStorage.removeItem('token');
+                    localStorage.removeItem('user');
+                    window.location.href = 'index.html';
+                } else {
+                    const errorData = await response.json();
+                    alert(`Failed to load profile data: ${errorData.message || response.statusText}`);
+                    // Disable form or show error message
+                    editProfileForm.innerHTML = '<p class="text-center text-red-500">Error loading profile data for editing.</p>';
+                }
+            } catch (error) {
+                console.error('Error fetching profile:', error);
+                alert('Network error or server unavailable. Could not load profile data.');
+                editProfileForm.innerHTML = '<p class="text-center text-red-500">Network error or server unavailable.</p>';
+            }
+
+            // --- Handle Form Submission ---
+            editProfileForm.addEventListener('submit', async (e) => {
+                e.preventDefault(); // Prevent default form submission
+
+                const updatedData = {
+                    name: document.getElementById('name').value,
+                    department: document.getElementById('department').value,
+                    batch: document.getElementById('batch').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    address: document.getElementById('address').value,
+                    religion: document.getElementById('religion').value,
+                    bloodgroup: document.getElementById('bloodgroup').value,
+                    gender: document.getElementById('gender').value,
+                    facebook: document.getElementById('facebook').value,
+                    instagram: document.getElementById('instagram').value,
+                    linkedin: document.getElementById('linkedin').value,
+                    // bup_id and role are read-only and not sent in PUT request
+                };
+
+                try {
+                    const response = await fetch('http://localhost:3000/api/me', {
+                        method: 'PUT', // Using PUT for updates
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}`
+                        },
+                        body: JSON.stringify(updatedData)
+                    });
+
+                    const result = await response.json();
+
+                    if (response.ok) {
+                        alert('Profile updated successfully!');
+                        window.location.href = 'studentdetails.html'; // Redirect back to view profile
+                    } else if (response.status === 401 || response.status === 403) {
+                        alert('Session expired or unauthorized. Please log in again.');
+                        localStorage.removeItem('token');
+                        localStorage.removeItem('user');
+                        window.location.href = 'index.html';
+                    } else {
+                        alert(`Failed to update profile: ${result.message || response.statusText}`);
+                    }
+                } catch (error) {
+                    console.error('Error updating profile:', error);
+                    alert('An error occurred while updating profile. Please try again.');
+                }
+            });
+
+            // --- Handle Cancel Button ---
+            document.getElementById('cancelEditBtn').addEventListener('click', () => {
+                window.location.href = 'studentdetails.html'; // Go back to view profile page
+            });
+        });
+
+        // Logout functionality (consistent across pages)
+        document.getElementById('logoutButton').addEventListener('click', () => {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            alert('You have been logged out.');
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

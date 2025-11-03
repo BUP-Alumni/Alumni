@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BUP Student Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      color: #2d3748;
+      background: url('Resources/sage.jpg') no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.4;
+    }
+    header {
+      background-color: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      padding: 0.75rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo-text {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #276749;
+      user-select: none;
+    }
+    nav ul {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    nav ul li a {
+      color: #2f855a;
+      position: relative;
+      padding: 0.25rem 0;
+      transition: color 0.3s ease;
+      text-decoration: none;
+    }
+    nav ul li a:hover,
+    nav ul li a:focus {
+      color: #22543d;
+    }
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -3px;
+      left: 0;
+      background-color: #22543d;
+      transition: width 0.3s ease;
+    }
+    nav ul li a:hover::after,
+    nav ul li a:focus::after {
+      width: 100%;
+    }
+    main {
+      flex-grow: 1;
+      max-width: 960px;
+      margin: 2.5rem auto 3rem;
+      background: rgba(255 255 255 / 0.9);
+      padding: 2rem 3rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      text-align: center;
+      min-height: 60vh;
+    }
+    main h1 {
+      color: #276749;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+    main p {
+      font-size: 1rem;
+      color: #2d3748;
+      margin-bottom: 2rem;
+    }
+    .dashboard-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+    }
+    .dashboard-links a {
+      background-color: #48bb78;
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      box-shadow: 0 4px 8px rgb(72 187 120 / 0.4);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      width: 180px;
+      text-align: center;
+    }
+    .dashboard-links a:hover,
+    .dashboard-links a:focus {
+      background-color: #276749;
+      box-shadow: 0 6px 12px rgb(39 103 73 / 0.7);
+    }
+    footer {
+      font-size: 0.85rem;
+      margin-top: auto;
+      padding: 1rem 1rem;
+      background-color: #276749;
+      color: white;
+      text-align: center;
+      user-select: none;
+    }
+    footer a svg {
+      fill: currentColor;
+      transition: color 0.3s ease;
+      margin: 0 0.5rem;
+      vertical-align: middle;
+    }
+    footer a:hover svg {
+      color: #9ae6b4;
+    }
+    /* Style for the Logout Button */
+    #logoutButton {
+      background-color: #dc2626; /* Red color */
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 0.375rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.3s ease;
+    }
+    #logoutButton:hover {
+      background-color: #b91c1c; /* Darker red on hover */
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" aria-label="BUP Home" class="flex items-center space-x-2">
+      <img src="Resources/BUPLOGO.png" alt="BUP Logo" class="h-10 w-auto" />
+      <span class="logo-text">BUP Student Portal</span>
+    </a>
+    <nav aria-label="Student navigation">
+      <ul class="flex items-center"> <li><a href="studentdetails.html">My Profile</a></li>
+        <li><a href="events_for_students.html">Events</a></li>
+        <li><a href="alumnidetails_for_students.html">Alumni Details</a></li>
+        <li><a href="mentorship_student.html">Mentorship</a></li>
+        <li><a href="bloodbank_students.html">Blood Bank</a></li>
+        <li><a href="livechat.html">Live Chatbox</a></li>
+        <li><button id="logoutButton" type="button">Logout</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1 id="welcomeMessage">Welcome to your Student Dashboard</h1>
+    <p>Access your profile, upcoming events, mentorship programs, blood bank info, and live chat support all in one place.</p>
+
+    <div class="dashboard-links" role="navigation" aria-label="Student dashboard links">
+      <a href="studentdetails.html" tabindex="0">My Profile</a>
+      <a href="events_for_students.html" tabindex="0">Events</a>
+      <a href="alumnidetails_for_students.html">Alumni Details</a>
+      <a href="mentorship_student.html" tabindex="0">Mentorship</a>
+      <a href="bloodbank_students.html" tabindex="0">Blood Bank</a>
+      <a href="livechat.html" tabindex="0">Live Chatbox</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center px-4">
+      <div class="flex space-x-6 mb-4 md:mb-0 items-center">
+        <a href="https://www.facebook.com/BUPOfficialPage/" aria-label="Facebook" class="hover:text-green-400 transition" target="_blank" rel="noopener">
+          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M22 12.07C22 6.5 17.5 2 12 2S2 6.5 2 12.07c0 5 3.66 9.13 8.44 9.9v-7h-2.54v-3h2.54v-2.29c0-2.5 1.5-3.88 3.77-3.88 1.09 0 2.23.2 2.23.2v2.46h-1.25c-1.23 0-1.61.76-1.61 1.54v1.87h2.74l-.44 3h-2.3v7c4.78-.77 8.44-4.9 8.44-9.9z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/bup_uni/" aria-label="Instagram" class="hover:text-green-400 transition" target="_blank" rel="noopener">
+          <svg class="w-6 h-6 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect x="3" y="3" width="18" height="18" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="18.5" cy="5.5" r="1.5" fill="none" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </a>
+        <a href="https://www.bup.edu.bd/" aria-label="BUP Official Website" class="hover:text-green-400 transition" target="_blank" rel="noopener">
+          <svg class="w-6 h-6 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M2 12h20M12 2a15 15 0 010 20M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </a>
+      </div>
+      <p class="text-sm select-none">&copy; 2025 BUP Alumni. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        const token = localStorage.getItem('token');
+        const storedUser = localStorage.getItem('user'); // Get the stored user string
+
+        // 1. Client-side authentication check
+        if (!token || !storedUser) {
+            alert('You must be logged in to view this page.');
+            window.location.href = 'login.html';
+            return; // Stop further execution
+        }
+
+        let user;
+        try {
+            user = JSON.parse(storedUser); // Parse the stored user object
+            if (!user || user.role !== 'Student') { // Ensure the logged-in user is a student
+                alert('Access Denied: Only students can view this dashboard. Please log in with a student account.');
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                window.location.href = 'login.html';
+                return;
+            }
+        } catch (e) {
+            console.error('Error parsing stored user data:', e);
+            alert('Invalid user session. Please log in again.');
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'login.html';
+            return;
+        }
+
+        // 2. Display basic welcome message from localStorage
+        const welcomeMessageElement = document.getElementById('welcomeMessage');
+        if (welcomeMessageElement && user && user.name) {
+            welcomeMessageElement.textContent = `Welcome, ${user.name}!`;
+        }
+
+        // 3. Fetch detailed user data from the protected API endpoint
+        try {
+            const response = await fetch('http://localhost:3000/api/me', { // This endpoint is protected in server.js
+                method: 'GET',
+                headers: {
+                    'Authorization': `Bearer ${token}` // IMPORTANT: Attach the token to the header
+                }
+            });
+
+            if (response.ok) {
+                const userData = await response.json();
+                console.log('Fetched full student data:', userData);
+                // You can now use 'userData' to populate other parts of the dashboard
+                // For example, if you have a section for "My Profile" details:
+                // document.getElementById('studentId').textContent = userData.bupid;
+                // document.getElementById('studentDepartment').textContent = userData.department;
+                // ... etc. (you'd need to add elements with these IDs in your HTML)
+
+            } else {
+                const errorResult = await response.json();
+                console.error('Failed to fetch student data from API:', errorResult.message);
+                // If token expired or invalid, force re-login
+                if (response.status === 401 || response.status === 403) {
+                    alert('Session expired or invalid. Please log in again.');
+                    localStorage.removeItem('token'); // Clear invalid token
+                    localStorage.removeItem('user');
+                    window.location.href = 'login.html';
+                } else {
+                    alert('Could not load student profile data. Error: ' + errorResult.message);
+                }
+            }
+        } catch (error) {
+            console.error('Network error or unexpected issue fetching student data:', error);
+            alert('Could not load profile data. Please check your internet connection.');
+        }
+
+        // 4. Logout Functionality
+        const logoutButton = document.getElementById('logoutButton');
+        if (logoutButton) {
+            logoutButton.addEventListener('click', () => {
+                // Remove the token and user data from localStorage
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                // Redirect to the login page
+                alert('You have been logged out.');
+                window.location.href = 'login.html';
+            });
+        }
+    });
+  </script>
+
+</body>
+</html>

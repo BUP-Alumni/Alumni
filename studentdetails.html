@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My Profile - BUP Student Portal</title> <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Styles copied directly from students.html */
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-size: 14px;
+            color: #2d3748;
+            background: url('Resources/sage.jpg') no-repeat center center fixed; /* Consistent background */
+            background-size: cover;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.4;
+        }
+        header {
+            background-color: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 60;
+            padding: 0.75rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo-text {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #276749;
+            user-select: none;
+        }
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        nav ul li a {
+            color: #2f855a;
+            position: relative;
+            padding: 0.25rem 0;
+            transition: color 0.3s ease;
+            text-decoration: none;
+        }
+        nav ul li a:hover,
+        nav ul li a:focus {
+            color: #22543d;
+        }
+        nav ul li a::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -3px;
+            left: 0;
+            background-color: #22543d;
+            transition: width 0.3s ease;
+        }
+        nav ul li a:hover::after,
+        nav ul li a:focus::after {
+            width: 100%;
+        }
+        /* Main content area styling - specific to this page but keeping consistent margin/shadow style */
+        main {
+            flex-grow: 1;
+            max-width: 960px;
+            margin: 2.5rem auto 3rem;
+            background: rgba(255 255 255 / 0.9);
+            padding: 2rem 3rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            text-align: center; /* Adjust if profile details should be left-aligned */
+            min-height: 60vh;
+        }
+        main h2 { /* Adjusted from h1 as h1 is typically for dashboard welcome */
+            color: #276749;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        .profile-card { /* Your specific profile card styles */
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            max-width: 600px;
+            margin: 0 auto; /* Adjusted to center within main */
+            text-align: left; /* Ensure text within card is left-aligned */
+        }
+        .profile-field {
+            margin-bottom: 1rem;
+            display: flex; /* For better label-span alignment */
+            align-items: baseline;
+        }
+        .profile-field label {
+            font-weight: bold;
+            color: #166534;
+            min-width: 120px; /* Give labels a consistent width */
+            margin-right: 1rem;
+        }
+        .profile-field span {
+            color: #363636;
+            flex-grow: 1;
+            word-wrap: break-word; /* Prevents long URLs from breaking layout */
+        }
+        /* Style for the Logout Button (copied from students.html) */
+        #logoutButton {
+            background-color: #dc2626; /* Red color */
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.3s ease;
+            margin-left: 1rem; /* Added margin to separate from nav links */
+        }
+        #logoutButton:hover {
+            background-color: #b91c1c; /* Darker red on hover */
+        }
+        footer { /* Copied from students.html */
+            font-size: 0.85rem;
+            margin-top: auto;
+            padding: 1rem 1rem;
+            background-color: #276749;
+            color: white;
+            text-align: center;
+            user-select: none;
+        }
+        footer a svg { /* Copied from students.html */
+            fill: currentColor;
+            transition: color 0.3s ease;
+            margin: 0 0.5rem;
+            vertical-align: middle;
+        }
+        footer a:hover svg { /* Copied from students.html */
+            color: #9ae6b4;
+        }
+    </style>
+</head>
+<body class="font-sans">
+
+    <header>
+        <a href="index.html" aria-label="BUP Home" class="flex items-center space-x-2">
+            <img src="Resources/BUPLOGO.png" alt="BUP Logo" class="h-10 w-auto" />
+            <span class="logo-text">BUP Student Portal</span>
+        </a>
+        <nav aria-label="Student navigation">
+            <ul class="flex items-center">
+                <li><a href="studentdetails.html">My Profile</a></li>
+                <li><a href="events_for_students.html">Events</a></li>
+                <li><a href="mentorship_student.html">Mentorship</a></li>
+                <li><a href="bloodbank.html">Blood Bank</a></li>
+                <li><a href="livechat.html">Live Chatbox</a></li>
+                <li><button id="logoutButton" type="button">Logout</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        <div class="profile-card">
+            <h2 class="text-3xl font-bold text-center mb-6 text-green-800">My Profile</h2>
+            <div id="profileData">
+                <p class="text-center text-gray-600">Loading profile data...</p>
+            </div>
+            <div class="text-center mt-8">
+                <button id="editProfileBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50">
+                    Edit Profile
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center px-4">
+            <div class="flex space-x-6 mb-4 md:mb-0 items-center">
+                <a href="https://www.facebook.com/BUPOfficialPage/" aria-label="Facebook" class="hover:text-green-400 transition" target="_blank" rel="noopener">
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M22 12.07C22 6.5 17.5 2 12 2S2 6.5 2 12.07c0 5 3.66 9.13 8.44 9.9v-7h-2.54v-3h2.54v-2.29c0-2.5 1.5-3.88 3.77-3.88 1.09 0 2.23.2 2.23.2v2.46h-1.25c-1.23 0-1.61.76-1.61 1.54v1.87h2.74l-.44 3h-2.3v7c4.78-.77 8.44-4.9 8.44-9.9z"/></svg>
+                </a>
+                <a href="https://www.instagram.com/bup_uni/" aria-label="Instagram" class="hover:text-green-400 transition" target="_blank" rel="noopener">
+                    <svg class="w-6 h-6 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <rect x="3" y="3" width="18" height="18" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="18.5" cy="5.5" r="1.5" fill="none" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </a>
+                <a href="https://www.bup.edu.bd/" aria-label="BUP Official Website" class="hover:text-green-400 transition" target="_blank" rel="noopener">
+                    <svg class="w-6 h-6 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <path d="M2 12h20M12 2a15 15 0 010 20M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </a>
+            </div>
+            <p class="text-sm select-none">&copy; 2025 BUP Alumni. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const token = localStorage.getItem('token');
+            const profileDataContainer = document.getElementById('profileData');
+
+            if (!token) {
+                alert('You are not logged in. Redirecting to login page.');
+                window.location.href = 'index.html'; // Assuming index.html is your login page
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:3000/api/me', {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    const userData = await response.json();
+                    console.log('Fetched user data:', userData); // Log for debugging
+
+                    profileDataContainer.innerHTML = `
+                        <div class="profile-field">
+                            <label>Name:</label> <span>${userData.name || 'N/A'}</span>
+                        </div>
+                        <div class="profile-field">
+                            <label>BUP ID:</label> <span>${userData.bupid || 'N/A'}</span>
+                        </div>
+                        <div class="profile-field">
+                            <label>Role:</label> <span>${userData.role || 'N/A'}</span>
+                        </div>
+                        <div class="profile-field">
+                            <label>Department:</label> <span>${userData.department || 'N/A'}</span>
+                        </div>
+                        <div class="profile-field">
+                            <label>Batch:</label> <span>${userData.batch || 'N/A'}</span>
+                        </div>
+                        <div class="profile-field">
+                            <label>Email:</label> <span>${userData.email || 'N/A'}</span>
+                        </div>
+                        <div class="profile-field">
+                            <label>Phone:</label> <span>${userData.phone || 'N/A'}</span>
+                        </div>
+                        <div class="profile-field">
+                            <label>Address:</label> <span>${userData.address || 'N/A'}</span>
+                        </div>
+                        <div class="profile-field">
+                            <label>Religion:</label> <span>${userData.religion || 'N/A'}</span>
+                        </div>
+                        <div class="profile-field">
+                            <label>Blood Group:</label> <span>${userData.bloodgroup || 'N/A'}</span>
+                        </div>
+                        <div class="profile-field">
+                            <label>Gender:</label> <span>${userData.gender || 'N/A'}</span>
+                        </div>
+                        <div class="profile-field">
+                            <label>Facebook:</label> <span>${userData.facebook ? `<a href="${userData.facebook}" target="_blank" class="text-blue-600 hover:underline">${userData.facebook}</a>` : 'N/A'}</span>
+                        </div>
+                        <div class="profile-field">
+                            <label>Instagram:</label> <span>${userData.instagram ? `<a href="${userData.instagram}" target="_blank" class="text-blue-600 hover:underline">${userData.instagram}</a>` : 'N/A'}</span>
+                        </div>
+                        <div class="profile-field">
+                            <label>LinkedIn:</label> <span>${userData.linkedin ? `<a href="${userData.linkedin}" target="_blank" class="text-blue-600 hover:underline">${userData.linkedin}</a>` : 'N/A'}</span>
+                        </div>
+                    `;
+                } else if (response.status === 401 || response.status === 403) {
+                    alert('Session expired or invalid token. Please log in again.');
+                    localStorage.removeItem('token');
+                    window.location.href = 'index.html';
+                } else {
+                    const errorData = await response.json();
+                    alert(`Failed to load profile data: ${errorData.message || response.statusText}`);
+                    profileDataContainer.innerHTML = '<p class="text-center text-red-500">Error loading profile data.</p>';
+                }
+            } catch (error) {
+                console.error('Error fetching profile:', error);
+                alert('An error occurred while fetching profile data. Please check your internet connection.');
+                profileDataContainer.innerHTML = '<p class="text-center text-red-500">Network error or server unavailable.</p>';
+            }
+        });
+        document.getElementById('editProfileBtn').addEventListener('click', () => {
+            window.location.href = 'edit_student_profile.html'; // Redirect to the new edit page
+        });
+
+
+        // Logout functionality (from students.html, ensures consistency)
+        document.getElementById('logoutButton').addEventListener('click', () => {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user'); // Also clear user data for full logout
+            alert('You have been logged out.');
+            window.location.href = 'index.html'; // Redirect to login page
+        });
+    </script>
+</body>
+</html>

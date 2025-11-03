@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BUP Alumni - Mentorship Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-size: 13px;
+            color: #2d3748;
+            background: url('Resources/sage.jpg') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            line-height: 1.3;
+            display: flex;
+            flex-direction: column;
+        }
+        header {
+            background-color: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 60;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo-text {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #276749;
+            user-select: none;
+        }
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        nav ul li a {
+            color: #2f855a;
+            position: relative;
+            padding: 0.25rem 0;
+            transition: color 0.3s ease;
+            text-decoration: none;
+        }
+        nav ul li a:hover,
+        nav ul li a:focus {
+            color: #22543d;
+        }
+        nav ul li a::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -3px;
+            left: 0;
+            background-color: #22543d;
+            transition: width 0.3s ease;
+        }
+        nav ul li a:hover::after,
+        nav ul li a:focus::after {
+            width: 100%;
+        }
+
+        /* Main content area for Mentorship Dashboard */
+        main {
+            flex-grow: 1;
+            max-width: 960px;
+            margin: 2rem auto 3rem;
+            background: rgba(255, 255, 255, 0.9); /* Slightly transparent white background */
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            padding: 2rem 2.5rem;
+            display: flex; /* Added for section layout */
+            flex-direction: column; /* Added for section layout */
+            gap: 2rem; /* Spacing between sections */
+        }
+        main h1 {
+            color: #276749;
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        /* Section specific headings */
+        section h2 {
+            color: #22543d;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        /* Form styles - adapted from your modal-form */
+        .form-group label {
+            display: block;
+            margin-bottom: 0.25rem;
+            font-weight: 600;
+            color: #276749;
+            font-size: 0.9rem;
+        }
+        .form-group input[type="text"],
+        .form-group input[type="date"],
+        .form-group input[type="time"],
+        .form-group input[type="url"],
+        .form-group textarea {
+            width: 100%;
+            padding: 0.4rem 0.5rem;
+            margin-bottom: 1rem; /* Adjusted for better spacing */
+            border: 1px solid #48bb78; /* Green border from your forms */
+            border-radius: 0.375rem;
+            font-size: 0.9rem;
+            outline-offset: 2px;
+            box-sizing: border-box; /* Ensures padding doesn't increase width */
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* Button styles - adapted from your existing buttons */
+        .btn {
+            background-color: #276749; /* Green from your buttons */
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 0.375rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.3s ease;
+            display: inline-block; /* For buttons within content */
+            margin-right: 0.5rem; /* Space between buttons */
+            font-size: 0.9rem; /* Adjusted for consistency */
+        }
+        .btn:hover {
+            background-color: #22543d;
+        }
+        .btn-primary { /* Primary action */
+             background-color: #276749;
+        }
+        .btn-primary:hover {
+             background-color: #22543d;
+        }
+        .btn-success { /* Approve/Positive action */
+            background-color: #48bb78; /* Lighter green */
+        }
+        .btn-success:hover {
+            background-color: #38a169;
+        }
+        .btn-danger { /* Reject/Delete action */
+            background-color: #c53030;
+        }
+        .btn-danger:hover {
+            background-color: #a61b1b;
+        }
+        .btn-info { /* Schedule/Info action */
+            background-color: #4299e1; /* Blue */
+        }
+        .btn-info:hover {
+            background-color: #3182ce;
+        }
+        .btn-small {
+            padding: 0.3rem 0.7rem;
+            font-size: 0.8rem; /* Smaller font for table buttons */
+        }
+
+        /* Table styles - adapted from your registrations-list table */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+        .data-table th, .data-table td {
+            border: 1px solid #e2e8f0;
+            padding: 0.6rem 0.8rem;
+            text-align: left;
+        }
+        .data-table th {
+            background-color: #edf2f7;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        .data-table tbody tr:nth-child(even) {
+            background-color: #f7fafc;
+        }
+        .data-table tbody tr:hover {
+            background-color: #ebf8ff;
+        }
+        .table-responsive {
+            overflow-x: auto; /* Ensures table scrolls if content is too wide */
+        }
+
+        /* Message styles (Success/Error) */
+        .message {
+            margin-top: 1rem;
+            padding: 0.75rem 1rem;
+            border-radius: 0.375rem;
+            display: none; /* Hidden by default */
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .message.error {
+            background-color: #fed7d7; /* Light red */
+            color: #9b2c2c; /* Darker red */
+            border: 1px solid #fc8181;
+        }
+        .message.success {
+            background-color: #c6f6d5; /* Light green */
+            color: #22543d; /* Dark green */
+            border: 1px solid #68d391;
+        }
+
+        /* Modal Styles - directly using your existing modal classes */
+        .modal-bg {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0,0,0,0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 1rem;
+        }
+        .modal-bg.active {
+            display: flex;
+        }
+        .modal-content {
+            background: white;
+            max-width: 600px;
+            width: 100%;
+            border-radius: 0.5rem;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-close {
+            position: absolute;
+            top: 0.5rem;
+            right: 1rem;
+            font-weight: 700;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #276749;
+            user-select: none;
+        }
+        .modal-close:hover {
+            color: #22543d;
+        }
+        .modal-header {
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: #276749;
+            text-align: center;
+        }
+        /* Adjustments for forms within modals to use your modal-form styles */
+        .modal-content .form-group label {
+            font-size: 0.9rem; /* Match your modal-form label font-size */
+        }
+        .modal-content .form-group input,
+        .modal-content .form-group textarea {
+            border: 1px solid #48bb78; /* Match your modal-form input/textarea border */
+        }
+
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            main {
+                padding: 1rem 1rem;
+            }
+            nav ul {
+                gap: 0.75rem;
+            }
+            header {
+                flex-wrap: wrap;
+                padding-bottom: 0.5rem;
+            }
+            nav {
+                margin-top: 0.5rem;
+                width: 100%;
+                justify-content: center;
+            }
+            .btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.85rem;
+            }
+            .btn-small {
+                padding: 0.2rem 0.5rem;
+                font-size: 0.75rem;
+            }
+            .data-table th, .data-table td {
+                padding: 0.4rem 0.6rem;
+            }
+        }
+
+        footer {
+            font-size: 0.85rem;
+            margin-top: auto;
+            padding: 1rem 1rem;
+            background-color: #276749;
+            color: white;
+            text-align: center;
+            user-select: none;
+        }
+        footer a svg {
+            fill: currentColor;
+            transition: color 0.3s ease;
+            margin: 0 0.5rem;
+            vertical-align: middle;
+        }
+        footer a:hover svg {
+            color: #9ae6b4;
+        }
+        #logoutButton {
+            background-color: #dc2626; /* Red color */
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.3s ease;
+            margin-left: 1rem; /* Added margin for spacing */
+        }
+        #logoutButton:hover {
+            background-color: #b91c1c; /* Darker red on hover */
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="alumni_dashboard.html" aria-label="BUP Alumni Home" class="flex items-center space-x-2">
+            <img src="Resources/BUPLOGO.png" alt="BUP Logo" class="h-10 w-auto" />
+            <span class="logo-text">BUP Alumni</span>
+        </a>
+        <nav aria-label="Alumni navigation">
+            <ul>
+                <li><a href="alumni_profile.html">My Profile</a></li>
+                <li><a href="events_for_alumni.html">Manage Events</a></li>
+                <li><a href="mentorship_alumni.html" aria-current="page">Manage Mentorship</a></li>
+                <li><a href="bloodbank.html">Blood Bank</a></li>
+                <li><a href="livechat_alumni.html">Live Chatbox</a></li>
+                <li><button id="logoutButton" type="button">Logout</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+      <h1>Alumni Mentorship Dashboard</h1>
+      <p>Welcome, Alumni! Here you can offer mentorship, manage applications, and view your scheduled sessions.</p>
+
+      <section class="offer-mentorship-section">
+          <h2>Offer New Mentorship</h2>
+          <div class="form-container">
+              <form id="offerMentorshipForm">
+                  <div class="form-group">
+                      <label for="offerTitle">Title:</label>
+                      <input type="text" id="offerTitle" name="title" required>
+                  </div>
+                  <div class="form-group">
+                      <label for="offerDescription">Description:</label>
+                      <textarea id="offerDescription" name="description" rows="4" required></textarea>
+                  </div>
+                  <div class="form-group">
+                      <label for="expertiseAreas">Expertise Areas (comma-separated):</label>
+                      <input type="text" id="expertiseAreas" name="expertise_areas" placeholder="e.g., Web Development, Machine Learning, UI/UX" required>
+                  </div>
+                  <div class="form-group">
+                      <label for="availability">Availability:</label>
+                      <input type="text" id="availability" name="availability" placeholder="e.g., Weekends, Mon-Wed evenings" required>
+                  </div>
+                  <div class="form-group">
+                      <label for="contactPreference">Contact Preference:</label>
+                      <input type="text" id="contactPreference" name="contact_preference" placeholder="e.g., Email, LinkedIn" required>
+                  </div>
+                  <button type="submit" class="btn btn-primary">Create Mentorship Offer</button>
+              </form>
+              <p id="offerMessage" class="message"></p>
+          </div>
+      </section>
+
+      <hr style="border: 0; border-top: 1px dashed #e2e8f0; margin: 1rem 0;">
+      <section class="my-offers-section">
+          <h2>My Mentorship Offers</h2>
+          <div class="table-responsive">
+              <table class="data-table" id="myMentorshipOffersTable">
+                  <thead>
+                      <tr>
+                          <th>Title</th>
+                          <th>Description</th>
+                          <th>Expertise Areas</th>
+                          <th>Availability</th>
+                          <th>Contact</th>
+                          <th>Created At</th>
+                          <th>Actions</th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                      </tbody>
+              </table>
+              <p id="myOffersMessage" class="message"></p>
+          </div>
+      </section>
+
+
+      <hr style="border: 0; border-top: 1px dashed #e2e8f0; margin: 1rem 0;">
+
+      <section class="manage-applications-section">
+          <h2>Manage Mentorship Applications</h2>
+          <div class="table-responsive">
+              <table class="data-table" id="alumniApplicationsTable">
+                  <thead>
+                      <tr>
+                          <th>Offer Title</th>
+                          <th>Student Name</th>
+                          <th>Department</th>
+                          <th>Message</th>
+                          <th>Status</th>
+                          <th>Applied At</th>
+                          <th>Actions</th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                      </tbody>
+              </table>
+              <p id="applicationsMessage" class="message"></p>
+          </div>
+      </section>
+
+      <hr style="border: 0; border-top: 1px dashed #e2e8f0; margin: 1rem 0;">
+
+      <section class="my-mentorships-section">
+          <h2>My Mentorship Sessions</h2>
+          <div class="table-responsive">
+              <table class="data-table" id="myMentorshipsTable">
+                  <thead>
+                      <tr>
+                          <th>Offer Title</th>
+                          <th>Student Name</th>
+                          <th>Date</th>
+                          <th>Time</th>
+                          <th>Meeting Link</th>
+                          <th>Status</th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                      </tbody>
+              </table>
+              <p id="sessionsMessage" class="message"></p>
+          </div>
+      </section>
+  </main>
+
+  <div id="scheduleSessionModal" class="modal-bg">
+      <div class="modal-content">
+          <button class="modal-close" onclick="closeScheduleSessionModal()" aria-label="Close modal">&times;</button>
+          <h3 class="modal-header">Schedule Mentorship Session</h3>
+          <form id="scheduleSessionForm" class="modal-form">
+              <input type="hidden" id="scheduleApplicationId">
+              <div class="form-group">
+                  <label for="sessionDate">Session Date:</label>
+                  <input type="date" id="sessionDate" required>
+              </div>
+              <div class="form-group">
+                  <label for="sessionTime">Session Time:</label>
+                  <input type="time" id="sessionTime" required>
+              </div>
+              <div class="form-group">
+                  <label for="meetingLink">Meeting Link:</label>
+                  <input type="url" id="meetingLink" placeholder="e.g., https://zoom.us/j/1234567890" required>
+              </div>
+              <button type="submit" class="btn btn-primary">Schedule Session</button>
+          </form>
+          <p id="scheduleSessionMessage" class="message"></p>
+      </div>
+  </div>
+
+  <div id="editOfferModal" class="modal-bg">
+      <div class="modal-content">
+          <button class="modal-close" onclick="closeEditOfferModal()" aria-label="Close modal">&times;</button>
+          <h3 class="modal-header">Edit Mentorship Offer</h3>
+          <form id="editOfferForm" class="modal-form">
+              <input type="hidden" id="editOfferId">
+              <div class="form-group">
+                  <label for="editOfferTitle">Title:</label>
+                  <input type="text" id="editOfferTitle" name="title" required>
+              </div>
+              <div class="form-group">
+                  <label for="editOfferDescription">Description:</label>
+                  <textarea id="editOfferDescription" name="description" rows="4" required></textarea>
+              </div>
+              <div class="form-group">
+                  <label for="editExpertiseAreas">Expertise Areas (comma-separated):</label>
+                  <input type="text" id="editExpertiseAreas" name="expertise_areas" required>
+              </div>
+              <div class="form-group">
+                  <label for="editAvailability">Availability:</label>
+                  <input type="text" id="editAvailability" name="availability" required>
+              </div>
+              <div class="form-group">
+                  <label for="editContactPreference">Contact Preference:</label>
+                  <input type="text" id="editContactPreference" name="contact_preference" required>
+              </div>
+              <button type="submit" class="btn btn-primary">Save Changes</button>
+          </form>
+          <p id="editOfferMessage" class="message"></p>
+      </div>
+  </div>
+
+    <footer>
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center px-4">
+            <div class="flex space-x-6 mb-4 md:mb-0 items-center">
+                <a href="https://www.facebook.com/BUPOfficialPage/" aria-label="Facebook" class="hover:text-green-400 transition" target="_blank" rel="noopener">
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M22 12.07C22 6.5 17.5 2 12 2S2 6.5 2 12.07c0 5 3.66 9.13 8.44 9.9v-7h-2.54v-3h2.54v-2.29c0-2.5 1.5-3.88 3.77-3.88 1.09 0 2.23.2 2.23.2v2.46h-1.25c-1.23 0-1.61.76-1.61 1.54v1.87h2.74l-.44 3h-2.3v7c4.78-.77 8.44-4.9 8.44-9.9z"/></svg>
+                </a>
+                <a href="https://www.instagram.com/bup_uni/" aria-label="Instagram" class="hover:text-green-400 transition" target="_blank" rel="noopener">
+                    <svg class="w-6 h-6 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <rect x="3" y="3" width="18" height="18" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="18.5" cy="5.5" r="1.5" fill="none" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </a>
+                <a href="https://www.bup.edu.bd/" aria-label="BUP Official Website" class="hover:text-green-400 transition" target="_blank" rel="noopener">
+                    <svg class="w-6 h-6 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <path d="M2 12h20M12 2a15 15 0 010 20M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </a>
+            </div>
+            <p class="text-sm select-none">&copy; 2025 BUP Alumni. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+      const getToken = () => localStorage.getItem('token');
+      const API_BASE_URL = 'http://localhost:3000/api/mentorship'; // Base URL for mentorship APIs - THIS IS CORRECT
+  
+      // --- Logout Functionality ---
+      document.getElementById('logoutButton').addEventListener('click', () => {
+          localStorage.removeItem('token');
+          localStorage.removeItem('user');
+          alert('You have been logged out.');
+          window.location.href = 'index.html'; // Or your login page
+      });
+  
+      // --- Function to Render Messages ---
+      function renderMessage(elementId, message, isError = false) {
+          const element = document.getElementById(elementId);
+          if (element) {
+              element.textContent = message;
+              element.classList.remove('success', 'error'); // Remove previous states
+              element.classList.add(isError ? 'error' : 'success');
+              element.style.display = 'block';
+              setTimeout(() => element.style.display = 'none', 5000); // Hide after 5 seconds
+          }
+      }
+  
+      // --- Universal modal close functions ---
+      function closeScheduleSessionModal() {
+          document.getElementById('scheduleSessionModal').classList.remove('active');
+          document.getElementById('scheduleSessionForm').reset(); // Clear form on close
+          renderMessage('scheduleSessionMessage', ''); // Clear message
+      }
+  
+      function closeEditOfferModal() { // New function for the edit modal
+          document.getElementById('editOfferModal').classList.remove('active');
+          document.getElementById('editOfferForm').reset(); // Clear form on close
+          renderMessage('editOfferMessage', ''); // Clear message
+      }
+  
+      // Universal modal close listeners (for both modals)
+      document.addEventListener('DOMContentLoaded', () => {
+          document.querySelectorAll('.modal-bg').forEach(modalBg => {
+              modalBg.addEventListener('click', (e) => {
+                  if (e.target === modalBg) {
+                      if (modalBg.id === 'scheduleSessionModal') closeScheduleSessionModal();
+                      if (modalBg.id === 'editOfferModal') closeEditOfferModal();
+                  }
+              });
+          });
+  
+          document.querySelectorAll('.modal-close').forEach(button => {
+              button.addEventListener('click', (e) => {
+                  const parentModal = e.target.closest('.modal-bg');
+                  if (parentModal.id === 'scheduleSessionModal') closeScheduleSessionModal();
+                  if (parentModal.id === 'editOfferModal') closeEditOfferModal();
+              });
+          });
+  
+          window.addEventListener('keydown', (e) => {
+              if (e.key === "Escape") {
+                  if (document.getElementById('scheduleSessionModal').classList.contains('active')) {
+                      closeScheduleSessionModal();
+                  }
+                  if (document.getElementById('editOfferModal').classList.contains('active')) {
+                      closeEditOfferModal();
+                  }
+              }
+          });
+  
+          // Call initial data loading functions
+          fetchMyMentorshipOffers(); // NEW: Fetch and display offers created by the alumni
+          fetchAlumniApplications();
+          fetchMyMentorshipSessions();
+      });
+  
+  
+      // --- 1. Handle Mentorship Offer Creation ---
+      document.addEventListener('DOMContentLoaded', () => {
+          const offerMentorshipForm = document.getElementById('offerMentorshipForm');
+          if (offerMentorshipForm) {
+              offerMentorshipForm.addEventListener('submit', async (e) => {
+                  e.preventDefault();
+                  const token = getToken();
+                  if (!token) {
+                      renderMessage('offerMessage', 'You must be logged in to create an offer.', true);
+                      return;
+                  }
+  
+                  const formData = new FormData(offerMentorshipForm);
+                  const data = Object.fromEntries(formData.entries());
+  
+                  try {
+                      const response = await fetch(`${API_BASE_URL}/offers`, {
+                          method: 'POST',
+                          headers: {
+                              'Content-Type': 'application/json',
+                              'Authorization': `Bearer ${token}`
+                          },
+                          body: JSON.stringify(data)
+                      });
+  
+                      // Check if the response is OK (status 2xx) before trying to parse as JSON
+                      if (!response.ok) {
+                          const errorText = await response.text(); // Get raw text to inspect
+                          console.error('Server response (non-OK):', errorText);
+                          try {
+                              const errorResult = JSON.parse(errorText);
+                              renderMessage('offerMessage', `Error: ${errorResult.message || 'Unknown error'}`, true);
+                          } catch (parseError) {
+                              // If it's not JSON, it might be HTML (404, 500 pages)
+                              renderMessage('offerMessage', `Error: ${response.status} ${response.statusText}. Server returned non-JSON. Check console for details.`, true);
+                          }
+                          return;
+                      }
+  
+                      const result = await response.json();
+                      renderMessage('offerMessage', result.message);
+                      offerMentorshipForm.reset(); // Clear form on success
+                      fetchMyMentorshipOffers(); // Refresh the list of my offers
+                  } catch (error) {
+                      console.error('Failed to create mentorship offer:', error);
+                      renderMessage('offerMessage', 'Network error or server unavailable.', true);
+                  }
+              });
+          }
+      });
+  
+  
+      // --- NEW: Fetch and Render My Mentorship Offers for Alumni ---
+      async function fetchMyMentorshipOffers() {
+          const token = getToken();
+          if (!token) {
+              renderMessage('myOffersMessage', 'Authentication required to load your offers.', true);
+              return;
+          }
+  
+          try {
+              // Corrected endpoint from `/offers/my-offers` to `/offers/me` if that's what backend uses
+              // Based on previous conversations, `/offers/me` is more standard for user's own data
+              const response = await fetch(`${API_BASE_URL}/offers/me`, { 
+                  method: 'GET',
+                  headers: {
+                      'Authorization': `Bearer ${token}`
+                  }
+              });
+  
+              if (!response.ok) {
+                  const errorText = await response.text();
+                  console.error('Server response (non-OK for offers):', errorText);
+                  try {
+                      const errorResult = JSON.parse(errorText);
+                      // Specific message for 404/no offers vs other errors
+                      if (response.status === 404 && errorResult.message === 'No offers found for this alumni.') {
+                           renderMessage('myOffersMessage', 'You have not created any mentorship offers yet.', false);
+                      } else if (response.status === 401 || response.status === 403) {
+                           renderMessage('myOffersMessage', `Error: ${errorResult.message || 'Access Denied: Invalid or expired token.'}`, true);
+                      } else {
+                           renderMessage('myOffersMessage', `Error loading your offers: ${errorResult.message || response.statusText}`, true);
+                      }
+                  } catch (parseError) {
+                      // This is the key part for the "Unexpected token '<'" error
+                      renderMessage('myOffersMessage', `Network error or server unavailable. (Received non-JSON response from ${response.url})`, true);
+                  }
+                  const tbody = document.querySelector('#myMentorshipOffersTable tbody');
+                  tbody.innerHTML = '<tr><td colspan="7">Error loading data or no offers available.</td></tr>';
+                  return; // Stop execution if response is not OK
+              }
+  
+              const offers = await response.json();
+              const tbody = document.querySelector('#myMentorshipOffersTable tbody');
+              tbody.innerHTML = ''; // Clear existing rows
+  
+              if (offers.length > 0) {
+                  offers.forEach(offer => {
+                      const row = tbody.insertRow();
+                      row.insertCell().textContent = offer.title;
+                      row.insertCell().textContent = offer.description;
+                      row.insertCell().textContent = offer.expertise_areas;
+                      row.insertCell().textContent = offer.availability;
+                      row.insertCell().textContent = offer.contact_preference;
+                      row.insertCell().textContent = new Date(offer.created_at).toLocaleDateString();
+  
+                      const actionsCell = row.insertCell();
+                      const editBtn = document.createElement('button');
+                      editBtn.textContent = 'Edit';
+                      editBtn.className = 'btn btn-info btn-small'; // Use btn-info for edit
+                      editBtn.onclick = () => openEditOfferModal(offer);
+  
+                      const deleteBtn = document.createElement('button');
+                      deleteBtn.textContent = 'Delete';
+                      deleteBtn.className = 'btn btn-danger btn-small';
+                      deleteBtn.onclick = () => deleteMentorshipOffer(offer.offer_id);
+  
+                      actionsCell.appendChild(editBtn);
+                      actionsCell.appendChild(deleteBtn);
+                  });
+              } else {
+                  renderMessage('myOffersMessage', 'You have not created any mentorship offers yet.', false);
+                  tbody.innerHTML = '<tr><td colspan="7">No mentorship offers found.</td></tr>'; // Display in table too
+              }
+          } catch (error) {
+              console.error('Failed to fetch my mentorship offers:', error);
+              renderMessage('myOffersMessage', 'Network error or server unavailable. Check if backend is running on port 3000.', true);
+               const tbody = document.querySelector('#myMentorshipOffersTable tbody');
+               tbody.innerHTML = '<tr><td colspan="7">Failed to load offers due to network or server issue.</td></tr>';
+          }
+      }
+  
+      // --- NEW: Open Edit Offer Modal ---
+      function openEditOfferModal(offer) {
+          document.getElementById('editOfferId').value = offer.offer_id;
+          document.getElementById('editOfferTitle').value = offer.title;
+          document.getElementById('editOfferDescription').value = offer.description;
+          document.getElementById('editExpertiseAreas').value = offer.expertise_areas;
+          document.getElementById('editAvailability').value = offer.availability;
+          document.getElementById('editContactPreference').value = offer.contact_preference;
+  
+          document.getElementById('editOfferModal').classList.add('active');
+          renderMessage('editOfferMessage', ''); // Clear previous messages
+      }
+  
+      // --- NEW: Handle Edit Offer Form Submission ---
+      document.addEventListener('DOMContentLoaded', () => {
+          const editOfferForm = document.getElementById('editOfferForm');
+          if (editOfferForm) {
+              editOfferForm.addEventListener('submit', async (e) => {
+                  e.preventDefault();
+                  const token = getToken();
+                  if (!token) {
+                      renderMessage('editOfferMessage', 'You must be logged in to update an offer.', true);
+                      return;
+                  }
+  
+                  const offerId = document.getElementById('editOfferId').value;
+                  const formData = new FormData(editOfferForm);
+                  const data = Object.fromEntries(formData.entries());
+                  delete data.editOfferId; // Remove the ID from the payload as it's in the URL
+  
+                  try {
+                      const response = await fetch(`${API_BASE_URL}/offers/${offerId}`, {
+                          method: 'PUT',
+                          headers: {
+                              'Content-Type': 'application/json',
+                              'Authorization': `Bearer ${token}`
+                          },
+                          body: JSON.stringify(data)
+                      });
+  
+                      if (!response.ok) {
+                          const errorText = await response.text();
+                          console.error('Server response (non-OK):', errorText);
+                          try {
+                              const errorResult = JSON.parse(errorText);
+                              renderMessage('editOfferMessage', `Error updating offer: ${errorResult.message || 'Unknown error'}`, true);
+                          } catch (parseError) {
+                              renderMessage('editOfferMessage', `Error: ${response.status} ${response.statusText}. Server returned non-JSON.`, true);
+                          }
+                          return;
+                      }
+  
+                      const result = await response.json();
+                      renderMessage('editOfferMessage', result.message);
+                      closeEditOfferModal();
+                      fetchMyMentorshipOffers(); // Refresh the list of my offers
+                  } catch (error) {
+                      console.error('Failed to update mentorship offer:', error);
+                      renderMessage('editOfferMessage', 'Network error or server unavailable.', true);
+                  }
+              });
+          }
+      });
+  
+      // --- NEW: Handle Delete Offer ---
+      async function deleteMentorshipOffer(offerId) {
+          if (!confirm('Are you sure you want to delete this mentorship offer? This cannot be undone.')) {
+              return;
+          }
+  
+          const token = getToken();
+          if (!token) {
+              renderMessage('myOffersMessage', 'Authentication required to delete an offer.', true);
+              return;
+          }
+  
+          try {
+              const response = await fetch(`${API_BASE_URL}/offers/${offerId}`, {
+                  method: 'DELETE',
+                  headers: {
+                      'Authorization': `Bearer ${token}`
+                  }
+              });
+  
+              if (!response.ok) {
+                  const errorText = await response.text();
+                  console.error('Server response (non-OK):', errorText);
+                  try {
+                      const errorResult = JSON.parse(errorText);
+                      renderMessage('myOffersMessage', `Error deleting offer: ${errorResult.message || 'Unknown error'}`, true);
+                  } catch (parseError) {
+                      renderMessage('myOffersMessage', `Error: ${response.status} ${response.statusText}. Server returned non-JSON.`, true);
+                  }
+                  return;
+              }
+  
+              const result = await response.json();
+              renderMessage('myOffersMessage', result.message);
+              fetchMyMentorshipOffers(); // Refresh the list
+          } catch (error) {
+              console.error('Failed to delete mentorship offer:', error);
+              renderMessage('myOffersMessage', 'Network error or server unavailable.', true);
+          }
+      }
+  
+  
+      // --- 2. Fetch and Render Mentorship Applications for Mentor ---
+      async function fetchAlumniApplications() {
+          const token = getToken();
+          if (!token) {
+              renderMessage('applicationsMessage', 'Authentication required to load applications.', true);
+              return;
+          }
+  
+          try {
+              const response = await fetch(`${API_BASE_URL}/applications/my-offers`, {
+                  method: 'GET',
+                  headers: {
+                      'Authorization': `Bearer ${token}`
+                  }
+              });
+  
+              if (!response.ok) {
+                  const errorText = await response.text();
+                  console.error('Server response (non-OK for applications):', errorText);
+                  try {
+                      const errorResult = JSON.parse(errorText);
+                      renderMessage('applicationsMessage', `Error loading applications: ${errorResult.message || response.statusText}`, true);
+                  } catch (parseError) {
+                       renderMessage('applicationsMessage', `Network error or server unavailable. (Received non-JSON response from ${response.url})`, true);
+                  }
+                  const tbody = document.querySelector('#alumniApplicationsTable tbody');
+                  tbody.innerHTML = '<tr><td colspan="7">Error loading data or no applications available.</td></tr>';
+                  return;
+              }
+  
+              const applications = await response.json();
+              const tbody = document.querySelector('#alumniApplicationsTable tbody');
+              tbody.innerHTML = ''; // Clear existing rows
+  
+              if (applications.length > 0) {
+                  applications.forEach(app => {
+                      const row = tbody.insertRow();
+                      row.insertCell().textContent = app.offer_title;
+                      row.insertCell().textContent = app.student_name;
+                      row.insertCell().textContent = app.student_department;
+                      row.insertCell().textContent = app.message;
+                      row.insertCell().textContent = app.application_status;
+                      row.insertCell().textContent = new Date(app.applied_at).toLocaleDateString();
+  
+                      const actionsCell = row.insertCell();
+                      if (app.application_status === 'pending') {
+                          const approveBtn = document.createElement('button');
+                          approveBtn.textContent = 'Approve';
+                          approveBtn.className = 'btn btn-success btn-small';
+                          approveBtn.onclick = () => updateApplicationStatus(app.application_id, 'approved');
+  
+                          const rejectBtn = document.createElement('button');
+                          rejectBtn.textContent = 'Reject';
+                          rejectBtn.className = 'btn btn-danger btn-small';
+                          rejectBtn.onclick = () => updateApplicationStatus(app.application_id, 'rejected');
+  
+                          actionsCell.appendChild(approveBtn);
+                          actionsCell.appendChild(rejectBtn);
+                      } else if (app.application_status === 'approved') {
+                          const scheduleBtn = document.createElement('button');
+                          scheduleBtn.textContent = 'Schedule Session';
+                          scheduleBtn.className = 'btn btn-info btn-small';
+                          scheduleBtn.onclick = () => openScheduleSessionModal(app.application_id);
+                          actionsCell.appendChild(scheduleBtn);
+                      } else {
+                          actionsCell.textContent = 'No actions';
+                      }
+                  });
+              } else {
+                  renderMessage('applicationsMessage', 'No mentorship applications found for your offers.', false);
+                  tbody.innerHTML = '<tr><td colspan="7">No mentorship applications found for your offers.</td></tr>';
+              }
+          } catch (error) {
+              console.error('Failed to fetch alumni applications:', error);
+              renderMessage('applicationsMessage', 'Network error or server unavailable. Check if backend is running on port 3000.', true);
+              const tbody = document.querySelector('#alumniApplicationsTable tbody');
+              tbody.innerHTML = '<tr><td colspan="7">Failed to load applications due to network or server issue.</td></tr>';
+          }
+      }
+  
+      // --- Function to Update Application Status ---
+      async function updateApplicationStatus(applicationId, status) {
+          const token = getToken();
+          if (!token) {
+              renderMessage('applicationsMessage', 'Authentication required.', true);
+              return;
+          }
+  
+          try {
+              const response = await fetch(`${API_BASE_URL}/applications/${applicationId}/status`, {
+                  method: 'PUT',
+                  headers: {
+                      'Content-Type': 'application/json',
+                      'Authorization': `Bearer ${token}`
+                  },
+                  body: JSON.stringify({ status })
+              });
+  
+              if (!response.ok) {
+                  const errorText = await response.text();
+                  console.error('Server response (non-OK):', errorText);
+                  try {
+                      const errorResult = JSON.parse(errorText);
+                      renderMessage('applicationsMessage', `Error updating status: ${errorResult.message || 'Unknown error'}`, true);
+                  } catch (parseError) {
+                      renderMessage('applicationsMessage', `Error: ${response.status} ${response.statusText}. Server returned non-JSON.`, true);
+                  }
+                  return;
+              }
+  
+              const result = await response.json();
+              renderMessage('applicationsMessage', result.message);
+              fetchAlumniApplications(); // Refresh list to show updated status
+          } catch (error) {
+              console.error('Failed to update application status:', error);
+              renderMessage('applicationsMessage', 'Network error or server unavailable.', true);
+          }
+      }
+  
+      // --- Modal Functions for Session Scheduling ---
+      function openScheduleSessionModal(applicationId) {
+          document.getElementById('scheduleApplicationId').value = applicationId;
+          document.getElementById('scheduleSessionModal').classList.add('active'); // Use your .active class
+          renderMessage('scheduleSessionMessage', '', false); // Clear previous messages
+      }
+  
+  
+      // --- 3. Handle Session Scheduling Submission ---
+      document.addEventListener('DOMContentLoaded', () => {
+          const scheduleSessionForm = document.getElementById('scheduleSessionForm');
+          if (scheduleSessionForm) {
+              scheduleSessionForm.addEventListener('submit', async (e) => {
+                  e.preventDefault();
+                  const token = getToken();
+                  if (!token) {
+                      renderMessage('scheduleSessionMessage', 'You must be logged in to schedule a session.', true);
+                      return;
+                  }
+  
+                  const applicationId = document.getElementById('scheduleApplicationId').value;
+                  const sessionDate = document.getElementById('sessionDate').value;
+                  const sessionTime = document.getElementById('sessionTime').value;
+                  const meetingLink = document.getElementById('meetingLink').value;
+  
+                  const data = {
+                      application_id: parseInt(applicationId),
+                      session_date: sessionDate,
+                      session_time: sessionTime,
+                      meeting_link: meetingLink
+                  };
+  
+                  try {
+                      const response = await fetch(`${API_BASE_URL}/sessions`, {
+                          method: 'POST',
+                          headers: {
+                              'Content-Type': 'application/json',
+                              'Authorization': `Bearer ${token}`
+                          },
+                          body: JSON.stringify(data)
+                      });
+  
+                      if (!response.ok) {
+                          const errorText = await response.text();
+                          console.error('Server response (non-OK):', errorText);
+                          try {
+                              const errorResult = JSON.parse(errorText);
+                              renderMessage('scheduleSessionMessage', `Error: ${errorResult.message || 'Unknown error'}`, true);
+                          } catch (parseError) {
+                              renderMessage('scheduleSessionMessage', `Error: ${response.status} ${response.statusText}. Server returned non-JSON.`, true);
+                          }
+                          return;
+                      }
+  
+                      const result = await response.json();
+                      renderMessage('scheduleSessionMessage', result.message);
+                      scheduleSessionForm.reset();
+                      closeScheduleSessionModal();
+                      fetchMyMentorshipSessions(); // Refresh mentor's sessions list
+                      fetchAlumniApplications(); // Refresh applications list (e.g., to remove schedule button)
+                  } catch (error) {
+                      console.error('Failed to schedule session:', error);
+                      renderMessage('scheduleSessionMessage', 'Network error or server unavailable.', true);
+                  }
+              });
+          }
+      });
+  
+      // --- 4. Fetch and Render Mentor's Own Mentorship Sessions ---
+      async function fetchMyMentorshipSessions() {
+          const token = getToken();
+          if (!token) {
+              renderMessage('sessionsMessage', 'Authentication required to load sessions.', true);
+              return;
+          }
+  
+          try {
+              const response = await fetch(`${API_BASE_URL}/sessions/my-mentorships`, {
+                  method: 'GET',
+                  headers: {
+                      'Authorization': `Bearer ${token}`
+                  }
+              });
+  
+              if (!response.ok) {
+                  const errorText = await response.text();
+                  console.error('Server response (non-OK for sessions):', errorText);
+                  try {
+                      const errorResult = JSON.parse(errorText);
+                      renderMessage('sessionsMessage', `Error loading sessions: ${errorResult.message || response.statusText}`, true);
+                  } catch (parseError) {
+                      renderMessage('sessionsMessage', `Network error or server unavailable. (Received non-JSON response from ${response.url})`, true);
+                  }
+                  const tbody = document.querySelector('#myMentorshipsTable tbody');
+                  tbody.innerHTML = '<tr><td colspan="6">Error loading data or no sessions available.</td></tr>';
+                  return;
+              }
+  
+              const sessions = await response.json();
+              const tbody = document.querySelector('#myMentorshipsTable tbody');
+              tbody.innerHTML = ''; // Clear existing rows
+  
+              if (sessions.length > 0) {
+                  sessions.forEach(session => {
+                      const row = tbody.insertRow();
+                      row.insertCell().textContent = session.offer_title;
+                      row.insertCell().textContent = session.student_name;
+                      row.insertCell().textContent = new Date(session.session_date).toLocaleDateString();
+                      row.insertCell().textContent = session.session_time;
+                      // Make meeting link clickable
+                      const linkCell = row.insertCell();
+                      const link = document.createElement('a');
+                      link.href = session.meeting_link;
+                      link.textContent = 'Join Session';
+                      link.target = '_blank'; // Open in new tab
+                      link.className = 'text-green-700 font-semibold hover:underline'; // Apply your link style
+                      linkCell.appendChild(link);
+                      row.insertCell().textContent = session.session_status;
+                  });
+              } else {
+                  renderMessage('sessionsMessage', 'No mentorship sessions found.', false);
+                  tbody.innerHTML = '<tr><td colspan="6">No mentorship sessions found.</td></tr>';
+              }
+          } catch (error) {
+              console.error('Failed to fetch my mentorship sessions:', error);
+              renderMessage('sessionsMessage', 'Network error or server unavailable. Check if backend is running on port 3000.', true);
+              const tbody = document.querySelector('#myMentorshipsTable tbody');
+              tbody.innerHTML = '<tr><td colspan="6">Failed to load sessions due to network or server issue.</td></tr>';
+          }
+      }
+  </script>
+</body>
+</html>

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BUP Alumni - Blood Bank</title>
+
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      color: #2d3748;
+      background: url('Resources/sage.jpg') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0; padding: 0; line-height: 1.3;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+    }
+    header {
+      background-color: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0; z-index: 60;
+      padding: 1rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo-text {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #276749;
+      user-select: none;
+    }
+    nav ul {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      padding: 0; margin: 0;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    nav ul li a {
+      color: #2f855a;
+      position: relative;
+      padding: 0.25rem 0;
+      transition: color 0.3s ease;
+      text-decoration: none;
+    }
+    nav ul li a:hover,
+    nav ul li a:focus {
+      color: #22543d;
+    }
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      width: 0; height: 2px;
+      bottom: -3px; left: 0;
+      background-color: #22543d;
+      transition: width 0.3s ease;
+    }
+    nav ul li a:hover::after,
+    nav ul li a:focus::after {
+      width: 100%;
+    }
+
+    main {
+      flex-grow: 1;
+      max-width: 1200px; /* increased width */
+      margin: 2rem auto 3rem;
+      background: rgba(255 255 255 / 0.95);
+      border-radius: 0.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      padding: 2rem 3rem; /* slightly more padding */
+      overflow-x: auto;
+    }
+    main h1 {
+      color: #276749;
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    /* DataTables customizations */
+    table.dataTable thead th {
+      border-bottom: 2px solid #48bb78;
+      color: #276749;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    table.dataTable tbody td {
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    table.dataTable tbody tr:hover {
+      background-color: #d1f2d8;
+      cursor: pointer;
+    }
+
+    .profile-pic {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      cursor: pointer;
+      border: 2px solid #276749;
+      transition: border-color 0.3s ease;
+    }
+    .profile-pic:hover {
+      border-color: #22543d;
+    }
+
+    /* Modal Styles */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+    .modal-bg.active {
+      display: flex;
+    }
+    .modal-content {
+      background: white;
+      max-width: 500px;
+      width: 90%;
+      border-radius: 0.5rem;
+      padding: 1.5rem;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+      position: relative;
+      overflow-y: auto;
+      max-height: 80vh;
+    }
+    .modal-close {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.75rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #276749;
+      cursor: pointer;
+      user-select: none;
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .modal-header img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #276749;
+    }
+    .modal-header h2 {
+      color: #276749;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    .modal-body p {
+      margin: 0.3rem 0;
+      font-size: 0.9rem;
+      color: #2d3748;
+      line-height: 1.4;
+    }
+    .modal-body a {
+      color: #276749;
+      text-decoration: underline;
+      font-weight: 600;
+    }
+    .modal-body a:hover {
+      color: #22543d;
+    }
+
+    /* Filters container */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      margin-bottom: 1rem;
+      justify-content: center;
+    }
+    .filters label {
+      font-weight: 600;
+      color: #276749;
+      margin-right: 0.25rem;
+    }
+    .filters select, .filters input {
+      padding: 0.3rem 0.5rem;
+      border-radius: 0.3rem;
+      border: 1px solid #48bb78;
+      outline-offset: 2px;
+      min-width: 120px;
+      font-size: 0.9rem;
+      color: #276749;
+      cursor: pointer;
+      transition: box-shadow 0.3s ease;
+    }
+    .filters select:focus, .filters input:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px #48bb78;
+    }
+
+    footer {
+      font-size: 0.85rem;
+      margin-top: auto;
+      padding: 1rem 1rem;
+      background-color: #276749;
+      color: white;
+      text-align: center;
+      user-select: none;
+    }
+    footer a svg {
+      fill: currentColor;
+      transition: color 0.3s ease;
+      margin: 0 0.5rem;
+      vertical-align: middle;
+    }
+    footer a:hover svg {
+      color: #9ae6b4;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" aria-label="BUP Alumni Home" class="flex items-center space-x-2">
+      <img src="Resources/BUPLOGO.png" alt="BUP Logo" class="h-10 w-auto" />
+      <span class="logo-text">BUP Alumni</span>
+    </a>
+    <nav aria-label="Student navigation">
+      <ul>
+        <li><a href="events_for_students.html">Events for Students</a></li>
+        <li><a href="alumnidetails_for_students.html" class="underline decoration-green-700 decoration-2">Alumni Details</a></li>
+        <li><a href="mentorship_students.html">Mentorship</a></li>
+        <li><a href="bloodbank_students.html">Blood Bank</a></li>
+        <li><a href="livechat_students.html">Live Chatbox</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Blood Bank Donors</h1>
+
+    <div class="filters" aria-label="Filter blood donors">
+      <label for="filterBloodGroup">Blood Group:</label>
+      <select id="filterBloodGroup" aria-controls="bloodTable">
+        <option value="">All</option>
+        <option>A+</option>
+        <option>A-</option>
+        <option>B+</option>
+        <option>B-</option>
+        <option>AB+</option>
+        <option>AB-</option>
+        <option>O+</option>
+        <option>O-</option>
+      </select>
+
+      <label for="filterDepartment">Department:</label>
+      <select id="filterDepartment" aria-controls="bloodTable">
+        <option value="">All</option>
+        <option>Computer Science & Engineering</option>
+        <option>Business Administration</option>
+        <option>Economics</option>
+        <option>International Relations</option>
+        <option>Mass Communication & Journalism</option>
+      </select>
+
+      <label for="filterLocation">Location:</label>
+      <input type="text" id="filterLocation" placeholder="Type location" aria-controls="bloodTable" />
+    </div>
+
+    <table id="bloodTable" class="display stripe hover" style="width:100%">
+      <thead>
+        <tr>
+          <th>Photo</th>
+          <th>Name</th>
+          <th>Blood Group</th>
+          <th>Department</th>
+          <th>Location</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Social Links</th>
+        </tr>
+      </thead>
+      <tbody>
+  <tr>
+    <td><img src="Resources/anika.jpg" alt="Anika Rahman" class="profile-pic" /></td>
+    <td class="clickable-cell" tabindex="0">Anika Rahman</td>
+    <td>A+</td>
+    <td>Computer Science & Engineering</td>
+    <td>Dhaka</td>
+    <td>anika.rahman@example.com</td>
+    <td>+8801712345678</td>
+    <td>
+      <a href="https://facebook.com/anika" target="_blank" aria-label="Facebook"><svg class="w-5 h-5 inline fill-current text-blue-600" viewBox="0 0 24 24"><path d="M22 12.07C22 6.5 17.5 2 12 2S2 6.5 2 12.07c0 5 3.66 9.13 8.44 9.9v-7h-2.54v-3h2.54v-2.29c0-2.5 1.5-3.88 3.77-3.88 1.09 0 2.23.2 2.23.2v2.46h-1.25c-1.23 0-1.61.76-1.61 1.54v1.87h2.74l-.44 3h-2.3v7c4.78-.77 8.44-4.9 8.44-9.9z"/></svg></a>
+      <a href="https://linkedin.com/in/anika" target="_blank" aria-label="LinkedIn" class="linkedin-icon"><svg class="w-5 h-5 inline" viewBox="0 0 24 24"><path d="M19 3A2 2 0 0121 5v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14zm-9 7v7H7v-7h3zm-1.5-2a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm11.5 2v7h-3v-3.5a1.5 1.5 0 00-3 0V17h-3v-7h3v1.5a1.5 1.5 0 013 0V10h3z"/></svg></a>
+      <a href="https://twitter.com/anika" target="_blank" aria-label="Twitter"><svg class="w-5 h-5 inline fill-current text-blue-400 ml-1" viewBox="0 0 24 24"><path d="M22 5.93a8.15 8.15 0 01-2.36.65 4.11 4.11 0 001.8-2.27 8.18 8.18 0 01-2.6.98 4.1 4.1 0 00-7 3.74A11.64 11.64 0 013 4.79a4.1 4.1 0 001.27 5.47 4.08 4.08 0 01-1.86-.5v.05a4.1 4.1 0 003.29 4 4.1 4.1 0 01-1.85.07 4.1 4.1 0 003.83 2.85 8.24 8.24 0 01-5.1 1.76A8.5 8.5 0 012 19.13a11.65 11.65 0 006.29 1.84c7.55 0 11.68-6.25 11.68-11.67 0-.18-.01-.35-.02-.53A8.36 8.36 0 0022 5.93z"/></svg></a>
+    </td>
+  </tr>
+  <tr>
+    <td><img src="Resources/hasan.jpg" alt="Hasanul Islam" class="profile-pic" /></td>
+    <td class="clickable-cell" tabindex="0">Hasanul Islam</td>
+    <td>B+</td>
+    <td>Business Administration</td>
+    <td>Chittagong</td>
+    <td>hasan.islam@example.com</td>
+    <td>+8801723456789</td>
+    <td>
+      <a href="https://linkedin.com/in/hasanul" target="_blank" aria-label="LinkedIn" class="linkedin-icon"><svg class="w-5 h-5 inline" viewBox="0 0 24 24"><path d="M19 3A2 2 0 0121 5v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14zm-9 7v7H7v-7h3zm-1.5-2a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm11.5 2v7h-3v-3.5a1.5 1.5 0 00-3 0V17h-3v-7h3v1.5a1.5 1.5 0 013 0V10h3z"/></svg></a>
+    </td>
+  </tr>
+  <tr>
+    <td><img src="Resources/farzana.jpg" alt="Farzana Akter" class="profile-pic" /></td>
+    <td class="clickable-cell" tabindex="0">Farzana Akter</td>
+    <td>O-</td>
+    <td>Economics</td>
+    <td>Dhaka</td>
+    <td>farzana.akter@example.com</td>
+    <td>+8801734567890</td>
+    <td>
+      <a href="https://facebook.com/farzana" target="_blank" aria-label="Facebook"><svg class="w-5 h-5 inline fill-current text-blue-600" viewBox="0 0 24 24"><path d="M22 12.07C22 6.5 17.5 2 12 2S2 6.5 2 12.07c0 5 3.66 9.13 8.44 9.9v-7h-2.54v-3h2.54v-2.29c0-2.5 1.5-3.88 3.77-3.88 1.09 0 2.23.2 2.23.2v2.46h-1.25c-1.23 0-1.61.76-1.61 1.54v1.87h2.74l-.44 3h-2.3v7c4.78-.77 8.44-4.9 8.44-9.9z"/></svg></a>
+      <a href="https://linkedin.com/in/farzana" target="_blank" aria-label="LinkedIn" class="linkedin-icon"><svg class="w-5 h-5 inline fill-current text-blue-700 ml-1" viewBox="0 0 24 24"><path d="M19 3A2 2 0 0121 5v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14zm-9 7v7H7v-7h3zm-1.5-2a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm11.5 2v7h-3v-3.5a1.5 1.5 0 00-3 0V17h-3v-7h3v1.5a1.5 1.5 0 013 0V10h3z"/></svg></a>
+    </td>
+  </tr>
+  <tr>
+    <td><img src="Resources/tonmoy.jpg" alt="Tonmoy Rahman" class="profile-pic" /></td>
+    <td class="clickable-cell" tabindex="0">Tonmoy Rahman</td>
+    <td>AB+</td>
+    <td>International Relations</td>
+    <td>Khulna</td>
+    <td>tonmoy.rahman@example.com</td>
+    <td>+8801745678901</td>
+    <td>
+      <a href="https://linkedin.com/in/tonmoy" target="_blank" aria-label="LinkedIn" class="linkedin-icon"><svg class="w-5 h-5 inline" viewBox="0 0 24 24"><path d="M19 3A2 2 0 0121 5v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14zm-9 7v7H7v-7h3zm-1.5-2a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm11.5 2v7h-3v-3.5a1.5 1.5 0 00-3 0V17h-3v-7h3v1.5a1.5 1.5 0 013 0V10h3z"/></svg></a>
+    </td>
+  </tr>
+  <tr>
+    <td><img src="Resources/tasnia.jpg" alt="Tasnia Farin" class="profile-pic" /></td>
+    <td class="clickable-cell" tabindex="0">Tasnia Farin</td>
+    <td>O+</td>
+    <td>Mass Communication & Journalism</td>
+    <td>Dhaka</td>
+    <td>tasnia.farin@example.com</td>
+    <td>+8801756789012</td>
+    <td>
+      <a href="https://facebook.com/tasnia" target="_blank" aria-label="Facebook"><svg class="w-5 h-5 inline fill-current text-blue-600" viewBox="0 0 24 24"><path d="M22 12.07C22 6.5 17.5 2 12 2S2 6.5 2 12.07c0 5 3.66 9.13 8.44 9.9v-7h-2.54v-3h2.54v-2.29c0-2.5 1.5-3.88 3.77-3.88 1.09 0 2.23.2 2.23.2v2.46h-1.25c-1.23 0-1.61.76-1.61 1.54v1.87h2.74l-.44 3h-2.3v7c4.78-.77 8.44-4.9 8.44-9.9z"/></svg></a>
+      <a href="https://linkedin.com/in/tasnia" target="_blank" aria-label="LinkedIn" class="linkedin-icon"><svg class="w-5 h-5 inline fill-current text-blue-700 ml-1" viewBox="0 0 24 24"><path d="M19 3A2 2 0 0121 5v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14zm-9 7v7H7v-7h3zm-1.5-2a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm11.5 2v7h-3v-3.5a1.5 1.5 0 00-3 0V17h-3v-7h3v1.5a1.5 1.5 0 013 0V10h3z"/></svg></a>
+    </td>
+  </tr>
+      </tbody>
+    </table>
+  </main>
+
+  <!-- Modal -->
+  <div id="donorModal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Close Modal">&times;</button>
+      <div class="modal-header">
+        <img id="modalImg" src="" alt="" />
+        <h2 id="modalTitle"></h2>
+      </div>
+      <div class="modal-body" id="modalDesc"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center px-4">
+      <div class="flex space-x-6 mb-4 md:mb-0 items-center">
+        <a href="https://www.facebook.com/BUPOfficialPage/" aria-label="Facebook" class="hover:text-green-400 transition" target="_blank" rel="noopener">
+          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M22 12.07C22 6.5 17.5 2 12 2S2 6.5 2 12.07c0 5 3.66 9.13 8.44 9.9v-7h-2.54v-3h2.54v-2.29c0-2.5 1.5-3.88 3.77-3.88 1.09 0 2.23.2 2.23.2v2.46h-1.25c-1.23 0-1.61.76-1.61 1.54v1.87h2.74l-.44 3h-2.3v7c4.78-.77 8.44-4.9 8.44-9.9z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/bup_uni/" aria-label="Instagram" class="hover:text-green-400 transition" target="_blank" rel="noopener">
+          <!-- Simple transparent Instagram icon -->
+          <svg class="w-6 h-6 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect x="3" y="3" width="18" height="18" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="18.5" cy="5.5" r="1.5" fill="none" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </a>
+        <a href="https://www.bup.edu.bd/" aria-label="BUP Official Website" class="hover:text-green-400 transition" target="_blank" rel="noopener">
+          <!-- Google Chrome style browser icon -->
+          <svg class="w-6 h-6 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M2 12h20M12 2a15 15 0 010 20M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </a>
+      </div>
+      <p class="text-sm select-none">&copy; 2025 BUP Alumni. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    $(document).ready(function() {
+      // Initialize DataTable with responsive & searching options
+      const table = $('#bloodTable').DataTable({
+        paging: true,
+        searching: true,
+        info: false,
+        lengthChange: false,
+        order: [[1, "asc"]],
+        language: {
+          searchPlaceholder: "Search donors..."
+        }
+      });
+
+      // Custom filtering for dropdowns & text input
+      $.fn.dataTable.ext.search.push(function(settings, data) {
+        const bloodGroup = $('#filterBloodGroup').val();
+        const department = $('#filterDepartment').val();
+        const location = $('#filterLocation').val().toLowerCase();
+        const bloodData = data[2];
+        const deptData = data[3];
+        const locData = data[4].toLowerCase();
+
+        if ((bloodGroup === "" || bloodGroup === bloodData) &&
+            (department === "" || department === deptData) &&
+            (location === "" || locData.includes(location))) {
+          return true;
+        }
+        return false;
+      });
+
+      // On filter changes, redraw table
+      $('#filterBloodGroup, #filterDepartment, #filterLocation').on('change keyup', function() {
+        table.draw();
+      });
+
+      // Modal references
+      const modal = $('#donorModal');
+      const modalImg = $('#modalImg');
+      const modalTitle = $('#modalTitle');
+      const modalDesc = $('#modalDesc');
+      const modalCloseBtn = $('.modal-close');
+
+      // Clickable cells and pics open modal
+      $('#bloodTable tbody').on('click', 'td.clickable-cell, img.profile-pic', function() {
+        const tr = $(this).closest('tr');
+        const data = table.row(tr).data();
+
+        modalImg.attr('src', $(tr).find('img.profile-pic').attr('src'));
+        modalImg.attr('alt', data[1]);
+        modalTitle.text(data[1]);
+
+        // Compose description with details
+        let descHTML = `
+          <p><strong>Blood Group:</strong> ${data[2]}</p>
+          <p><strong>Department:</strong> ${data[3]}</p>
+          <p><strong>Location:</strong> ${data[4]}</p>
+          <p><strong>Email:</strong> <a href="mailto:${data[5]}">${data[5]}</a></p>
+          <p><strong>Phone:</strong> ${data[6]}</p>
+          <p><strong>Socials:</strong> ${$(tr).find('td:last-child').html()}</p>
+        `;
+
+        modalDesc.html(descHTML);
+        modal.addClass('active');
+      });
+
+      modalCloseBtn.on('click', () => {
+        modal.removeClass('active');
+      });
+
+      modal.on('click', (e) => {
+        if (e.target === modal[0]) {
+          modal.removeClass('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

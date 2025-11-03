@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BUP Alumni - About</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      color: #2d3748;
+      background: url('Resources/sage.jpg') no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      line-height: 1.3;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column; /* Ensure content stacks vertically */
+      align-items: center; /* Center horizontally */
+    }
+
+    header {
+      width: 100%;
+      background-color: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo-text {
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: #276749;
+      user-select: none;
+    }
+    nav ul {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    nav ul li a {
+      color: #2f855a;
+      font-weight: 600;
+      position: relative;
+      padding-bottom: 0.2rem;
+      transition: color 0.3s ease;
+      font-size: 0.875rem;
+      text-decoration: none;
+    }
+    nav ul li a:hover {
+      color: #22543d;
+    }
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: #22543d;
+      transition: width 0.3s ease;
+    }
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 1rem auto 3rem;
+      background-color: rgba(255, 255, 255, 0.85);
+      padding: 1.5rem 2rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      width: 100%; /* Ensure full width up to max-width */
+    }
+
+    h1.page-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #276749;
+      border-bottom: 2px solid #48bb78;
+      padding-bottom: 0.25rem;
+      width: fit-content;
+    }
+
+    section {
+      margin-top: 1.5rem;
+    }
+    section h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #22543d;
+      margin-bottom: 0.75rem;
+      border-bottom: 2px solid #9ae6b4;
+      padding-bottom: 0.2rem;
+      width: fit-content;
+    }
+    section p {
+      font-size: 0.9rem;
+      line-height: 1.4;
+      color: #1a202c;
+    }
+
+    .alumni-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1.5rem; /* Increased gap for better spacing */
+      margin-top: 1rem;
+    }
+
+    .alumni-card {
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      outline-offset: 2px;
+    }
+    .alumni-card img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 9999px;
+      border: 3px solid #48bb78;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 2px 6px rgba(72, 187, 120, 0.4);
+      margin-bottom: 0.5rem;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .alumni-card:hover img,
+    .alumni-card:focus img {
+      transform: scale(1.1);
+      box-shadow: 0 6px 15px rgba(72, 187, 120, 0.8);
+      outline: none;
+    }
+
+    .alumni-name {
+      font-weight: 700;
+      color: #276749;
+      font-size: 0.95rem;
+      margin-bottom: 0.15rem;
+    }
+    .alumni-designation {
+      font-size: 0.8rem;
+      color: #4a5568;
+      margin-bottom: 0;
+    }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0,0,0,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100; /* Increased z-index to ensure it overlays header */
+      padding: 1rem;
+    }
+    .modal-bg.active {
+      display: flex;
+    }
+    .modal-content {
+      background: white;
+      max-width: 520px;
+      padding: 1.5rem 2rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+      overflow-y: auto;
+      max-height: 75vh;
+      position: relative;
+      text-align: center;
+    }
+    .modal-close {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.75rem;
+      cursor: pointer;
+      font-size: 1.25rem;
+      color: #276749;
+      font-weight: 700;
+      user-select: none;
+    }
+    .modal-photo {
+      width: 140px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 9999px;
+      border: 3px solid #48bb78;
+      margin-bottom: 1rem;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .modal-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: #276749;
+    }
+    .modal-text {
+      font-size: 1rem;
+      color: #2d3748;
+      line-height: 1.5;
+      white-space: pre-line;
+      text-align: left;
+    }
+
+    footer {
+      margin-top: auto; /* Push footer to bottom */
+      padding: 0.8rem 1rem;
+      background-color: #276749;
+      color: white;
+      text-align: center;
+      width: 100%;
+    }
+    footer a svg {
+      fill: currentColor;
+      transition: color 0.3s ease;
+    }
+    footer a:hover svg {
+      color: #9ae6b4;
+    }
+    footer p {
+      color: white;
+      user-select: none;
+      margin-top: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="flex justify-between items-center p-4 md:px-12 bg-white shadow sticky top-0 z-50">
+    <div class="flex items-center space-x-2">
+      <a href="index.html" aria-label="BUP Alumni Home">
+        <img src="Resources/BUPLOGO.png" alt="BUP Logo" class="h-10 w-auto" />
+      </a>
+      <span class="logo-text">BUP Alumni</span>
+    </div>
+    <nav>
+      <ul class="flex space-x-6 font-semibold">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="underline decoration-green-700 decoration-2">About</a></li>
+        <li><a href="signup.html">Signup</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="statistics.html">Statistics</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="page-title">About Bangladesh University of Professionals</h1>
+
+    <section aria-labelledby="history-title">
+      <h2 id="history-title">Our History</h2>
+      <p>
+        Bangladesh University of Professionals (BUP) was established in 2008 as a public university
+        dedicated to providing professional and higher education with a focus on military and civil services.
+        It serves as a hub for academic excellence, research, and leadership development.
+      </p>
+    </section>
+
+    <section aria-labelledby="alumni-section-title">
+      <h2 id="alumni-section-title">Popular Faces of BUP</h2>
+
+      <div class="alumni-grid" role="list">
+        <div class="alumni-card" tabindex="0" data-index="0" role="listitem" aria-label="Alumni: Tasnia Farin, Actress and Model">
+          <img src="Resources/tasnia.jpg" alt="Tasnia Farin" />
+          <div class="alumni-name">Tasnia Farin</div>
+          <div class="alumni-designation">Actress and Model</div>
+        </div>
+        <div class="alumni-card" tabindex="0" data-index="1" role="listitem" aria-label="Alumni: Md. Hasan Al Banna, Lecturer">
+          <img src="Resources/hasan.jpg" alt="Md. Hasan Al Banna" />
+          <div class="alumni-name">Md. Hasan Al Banna</div>
+          <div class="alumni-designation">Lecturer, Dept. of CSE</div>
+        </div>
+        <div class="alumni-card" tabindex="0" data-index="2" role="listitem" aria-label="Alumni: Antik Mahmud, Animator and YouTuber">
+          <img src="Resources/antik.jpg" alt="Antik Mahmud" />
+          <div class="alumni-name">Antik Mahmud</div>
+          <div class="alumni-designation">Animator and YouTuber</div>
+        </div>
+        <div class="alumni-card" tabindex="0" data-index="3" role="listitem" aria-label="Alumni: Mashrur Rabbi Enan, Content Creator">
+          <img src="Resources/mashrur.jpg" alt="Mashrur Rabbi Enan" />
+          <div class="alumni-name">Mashrur Rabbi Enan</div>
+          <div class="alumni-designation">Content Creator</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="alumniModal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Close Modal">×</button>
+      <img id="modalPhoto" class="modal-photo" src="" alt="Alumni Photo" />
+      <h2 id="modalTitle" class="modal-title"></h2>
+      <p id="modalDesc" class="modal-text"></p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center px-4">
+      <div class="flex space-x-6 mb-4 md:mb-0">
+        <a href="https://www.facebook.com/BUPOfficialPage/" aria-label="Facebook" class="hover:text-green-400 transition" target="_blank" rel="noopener">
+          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M22 12.07C22 6.5 17.5 2 12 2S2 6.5 2 12.07c0 5 3.66 9.13 8.44 9.9v-7h-2.54v-3h2.54v-2.29c0-2.5 1.5-3.88 3.77-3.88 1.09 0 2.23.2 2.23.2v2.46h-1.25c-1.23 0-1.61.76-1.61 1.54v1.87h2.74l-.44 3h-2.3v7c4.78-.77 8.44-4.9 8.44-9.9z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/bup_uni/" aria-label="Instagram" class="hover:text-green-400 transition" target="_blank" rel="noopener">
+          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7 2C4.243 2 2 4.243 2 7v10c0 2.757 2.243 5 5 5h10c2.757 0 5-2.243 5-5V7c0-2.757-2.243-5-5-5H7zm0 2h10c1.654 0 3 1.346 3 3v10c0 1.654-1.346 3-3 3H7c-1.654 0-3-1.346-3-3V7c0-1.654 1.346-3 3-3zm5 2.5A4.5 4.5 0 1016.5 12 4.5 4.5 0 0012 6.5zm0 2A2.5 2.5 0 1114.5 11 2.5 2.5 0 0112 8.5zm4.5-.75a1 1 0 11-1-1 1 1 0 011 1z"/>
+          </svg>
+        </a>
+        <a href="https://www.bup.edu.bd/" aria-label="BUP Official Website" class="hover:text-green-400 transition" target="_blank" rel="noopener">
+          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm7.93 8h-3.12a15.43 15.43 0 00-1.2-3.24 8 8 0 014.32 3.24zm-7.93-6a8.07 8.07 0 012.63.44A14.31 14.31 0 0012 8c-.27-1.37-1.28-3.62-2.49-5.36A8.11 8.11 0 0112 4zm-4.32 1.14A15.21 15.21 0 008.12 10H5a7.9 7.9 0 012.68-4.86zm-2.68 6h3.1a14.7 14.7 0 001.15 4.27A8 8 0 014 13.14zm6.32 6.86a14.68 14.68 0 01-2.6-4.13c1.56.02 3.2-.05 4.84-.22a14.93 14.93 0 01-2.24 4.35zm1.88-6.42c-1.56.14-3.21.18-4.85.22a14.39 14.39 0 004.85-7.42 14.62 14.62 0 00-.01 7.18zm-2.68-8.91a15.26 15.26 0 013.14-2.62 7.91 7.91 0 00-3.14 2.62zM12 20a7.91 7.91 0 003.17-.67 14.92 14.92 0 01-3.17-3.92zm5.21-3.35a15.34 15.34 0 001.7-3.6h3.07a7.87 7.87 0 01-4.77 3.6z"/>
+          </svg>
+        </a>
+      </div>
+      <p class="text-sm select-none">© 2025 BUP Alumni. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const alumniCards = document.querySelectorAll('.alumni-card');
+    const modal = document.getElementById('alumniModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalPhoto = document.getElementById('modalPhoto');
+    const modalCloseBtn = modal.querySelector('.modal-close');
+
+    const alumniData = [
+      {
+        name: "Tasnia Farin",
+        bio: `A highly recognized Bangladeshi actress and model, she has achieved significant popularity in both the drama and film industries. She recently graduated with a BBA from BUP and has received critical acclaim for her roles, including her silver screen debut in the Kolkata film "Aaro Ek Prithibi." Her numerous awards include the Meril-Prothom Alo Critics Award for Best Actress, Dhallywood Music Award for New Sensation, and Filmfare Awards Bangla for Best Debut (Female).`,
+        photo: "Resources/tasnia.jpg"
+      },
+      {
+        name: "Md. Hasan Al Banna",
+        bio: `A Lecturer in the Department of Computer Science and Engineering at BUP, Md. Hasan Al Banna is a distinguished academic and researcher. His extensive list of accolades includes multiple Chancellor's Gold Medals, the Prime Minister's Gold Medal, and several research-related awards. His work focuses on Artificial Intelligence, Machine Learning, Deep Learning, Natural Language Processing, and IoT.`,
+        photo: "Resources/hasan.jpg"
+      },
+      {
+        name: "Antik Mahmud",
+        bio: `A versatile Bangladeshi animator, cartoonist, YouTuber, and comic book artist. He is the founder and CEO of Antik Animated Studio and is known for his creative content and popular YouTube channel. He has authored award-winning comic books and illustrated bestselling books, showcasing his influence in the digital and literary spheres.`,
+        photo: "Resources/antik.jpg"
+      },
+      {
+        name: "Mashrur Rabbi Enan",
+        bio: `Known as "Keto Bhai" on social media, Mashrur Rabbi Enan is a Content, Communication, and Marketing Expert from BUP. He is an individual content creator and has experience in acting, music, graphics designing, and digital marketing. He is recognized for his relatable content and aspires to be a successful entrepreneur.`,
+        photo: "Resources/mashrur.jpg"
+      }
+    ];
+
+    function openModal(index) {
+      modalTitle.textContent = alumniData[index].name;
+      modalDesc.textContent = alumniData[index].bio;
+      modalPhoto.src = alumniData[index].photo;
+      modalPhoto.alt = alumniData[index].name;
+      modal.classList.add('active');
+    }
+
+    alumniCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const index = card.getAttribute('data-index');
+        openModal(index);
+      });
+      card.addEventListener('keydown', e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          const index = card.getAttribute('data-index');
+          openModal(index);
+        }
+      });
+    });
+
+    modalCloseBtn.addEventListener('click', () => {
+      modal.classList.remove('active');
+    });
+
+    modal.addEventListener('click', e => {
+      if (e.target === modal) {
+        modal.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>

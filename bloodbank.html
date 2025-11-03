@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BUP Alumni - Blood Bank</title>
+
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      color: #2d3748;
+      background: url('Resources/sage.jpg') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      padding: 0;
+      line-height: 1.3;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background-color: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo-text {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #276749;
+      user-select: none;
+    }
+    nav ul {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    nav ul li a {
+      color: #2f855a;
+      position: relative;
+      padding: 0.25rem 0;
+      transition: color 0.3s ease;
+      text-decoration: none;
+    }
+    nav ul li a:hover,
+    nav ul li a:focus {
+      color: #22543d;
+    }
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -3px;
+      left: 0;
+      background-color: #22543d;
+      transition: width 0.3s ease;
+    }
+    nav ul li a:hover::after,
+    nav ul li a:focus::after {
+      width: 100%;
+    }
+
+    main {
+      flex-grow: 1;
+      max-width: 1200px;
+      margin: 2rem auto 3rem;
+      background: rgba(255 255 255 / 0.95);
+      border-radius: 0.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      padding: 2rem 3rem;
+      overflow-x: auto;
+    }
+    main h1 {
+      color: #276749;
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    /* DataTables customizations */
+    table.dataTable thead th {
+      border-bottom: 2px solid #48bb78;
+      color: #276749;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    table.dataTable tbody td {
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    table.dataTable tbody tr:hover {
+      background-color: #d1f2d8;
+      cursor: pointer;
+    }
+
+    .social-icons a {
+      margin-right: 0.5rem;
+      color: #276749;
+      transition: color 0.3s ease;
+      font-size: 1.1rem;
+      display: inline-block;
+    }
+    .social-icons a:hover {
+      color: #22543d;
+    }
+
+    .profile-pic {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    #modalDesc p {
+      margin: 0.5rem 0;
+    }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+    .modal-bg.active {
+      display: flex;
+    }
+    .modal-content {
+      background: white;
+      max-width: 500px;
+      width: 90%;
+      border-radius: 0.5rem;
+      padding: 1.5rem;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+      position: relative;
+      overflow-y: auto;
+      max-height: 80vh;
+    }
+    .modal-close {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.75rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #276749;
+      cursor: pointer;
+      user-select: none;
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .modal-header h2 {
+      color: #276749;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    .modal-body p {
+      margin: 0.3rem 0;
+      font-size: 0.9rem;
+      color: #2d3748;
+      line-height: 1.4;
+    }
+    .modal-body a {
+      color: #276749;
+      text-decoration: underline;
+      font-weight: 600;
+    }
+    .modal-body a:hover {
+      color: #22543d;
+    }
+    #logoutButton {
+      background-color: #dc2626;
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 0.375rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.3s ease;
+      margin-left: 1rem;
+    }
+    #logoutButton:hover {
+      background-color: #b91c1c;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      margin-bottom: 1rem;
+      justify-content: center;
+    }
+    .filters label {
+      font-weight: 600;
+      color: #276749;
+      margin-right: 0.25rem;
+    }
+    .filters select, .filters input {
+      padding: 0.3rem 0.5rem;
+      border-radius: 0.3rem;
+      border: 1px solid #48bb78;
+      outline-offset: 2px;
+      min-width: 120px;
+      font-size: 0.9rem;
+      color: #276749;
+      cursor: pointer;
+      transition: box-shadow 0.3s ease;
+    }
+    .filters select:focus, .filters input:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px #48bb78;
+    }
+
+    footer {
+      font-size: 0.85rem;
+      margin-top: auto;
+      padding: 1rem 1rem;
+      background-color: #276749;
+      color: white;
+      text-align: center;
+      user-select: none;
+    }
+    footer a svg {
+      fill: currentColor;
+      transition: color 0.3s ease;
+      margin: 0 0.5rem;
+      vertical-align: middle;
+    }
+    footer a:hover svg {
+      color: #9ae6b4;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" aria-label="BUP Alumni Home" class="flex items-center space-x-2">
+      <img src="Resources/BUPLOGO.png" alt="BUP Logo" class="h-10 w-auto" />
+      <span class="logo-text">BUP Alumni</span>
+    </a>
+    <nav aria-label="Alumni navigation">
+      <ul>
+        <li><a href="events_for_alumni.html">Events for Alumni</a></li>
+        <li><a href="alumnidetails_for_alumni.html">Alumni Details</a></li>
+        <li><a href="mentorship_alumni.html">Mentorship</a></li>
+        <li><a href="bloodbank.html" class="underline decoration-green-700 decoration-2">Blood Bank</a></li>
+        <li><a href="livechat.html">Live Chatbox</a></li>
+        <li><button id="logoutButton" type="button">Logout</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Blood Bank Donors</h1>
+
+    <div class="filters" aria-label="Filter blood donors">
+      <label for="filterBloodGroup">Blood Group:</label>
+      <select id="filterBloodGroup" aria-controls="bloodTable">
+        <option value="">All</option>
+        <option>A+</option>
+        <option>A-</option>
+        <option>B+</option>
+        <option>B-</option>
+        <option>AB+</option>
+        <option>AB-</option>
+        <option>O+</option>
+        <option>O-</option>
+      </select>
+
+      <label for="filterDepartment">Department:</label>
+      <select id="filterDepartment" aria-controls="bloodTable">
+        <option value="">All</option>
+        <option>Computer Science & Engineering</option>
+        <option>Business Administration</option>
+        <option>Economics</option>
+        <option>International Relations</option>
+        <option>Mass Communication & Journalism</option>
+      </select>
+
+      <label for="filterLocation">Location:</label>
+      <input type="text" id="filterLocation" placeholder="Type location" aria-controls="bloodTable" />
+    </div>
+
+    <table id="bloodTable" class="display stripe hover" style="width:100%">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Blood Group</th>
+          <th>Department</th>
+          <th>Location</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Social Links</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </main>
+
+  <div id="donorModal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Close Modal">×</button>
+      <div class="modal-header">
+        <img id="modalImg" src="" alt="" class="w-12 h-12 rounded-full object-cover" />
+        <h2 id="modalTitle"></h2>
+      </div>
+      <div class="modal-body" id="modalDesc"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center px-4">
+      <div class="flex space-x-6 mb-4 md:mb-0 items-center">
+        <a href="https://www.facebook.com/BUPOfficialPage/" aria-label="Facebook" class="hover:text-green-400 transition" target="_blank" rel="noopener">
+          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M22 12.07C22 6.5 17.5 2 12 2S2 6.5 2 12.07c0 5 3.66 9.13 8.44 9.9v-7h-2.54v-3h2.54v-2.29c0-2.5 1.5-3.88 3.77-3.88 1.09 0 2.23.2 2.23.2v2.46h-1.25c-1.23 0-1.61.76-1.61 1.54v1.87h2.74l-.44 3h-2.3v7c4.78-.77 8.44-4.9 8.44-9.9z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/bup_uni/" aria-label="Instagram" class="hover:text-green-400 transition" target="_blank" rel="noopener">
+          <svg class="w-6 h-6 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect x="3" y="3" width="18" height="18" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="18.5" cy="5.5" r="1.5" fill="none" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </a>
+        <a href="https://www.bup.edu.bd/" aria-label="BUP Official Website" class="hover:text-green-400 transition" target="_blank" rel="noopener">
+          <svg class="w-6 h-6 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M2 12h20M12 2a15 15 0 010 20M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </a>
+      </div>
+      <p class="text-sm select-none">© 2025 BUP Alumni. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    $(document).ready(function() {
+      // DataTables instance variable
+      let bloodTable;
+
+      // Function to fetch and render data
+      function fetchBloodDonors() {
+        const token = localStorage.getItem('token');
+        console.log('Token for request:', token);
+        if (!token) {
+          alert('No token found. Please log in again.');
+          window.location.href = '/login.html';
+          return;
+        }
+
+        const bloodGroup = $('#filterBloodGroup').val();
+        const department = $('#filterDepartment').val();
+        const location = $('#filterLocation').val();
+
+        const queryParams = new URLSearchParams();
+        if (bloodGroup) queryParams.append('bloodGroup', bloodGroup);
+        if (department) queryParams.append('department', department);
+        if (location) queryParams.append('location', location);
+
+        const apiUrl = `http://localhost:3000/api/blood-donors?${queryParams.toString()}`;
+
+        if (bloodTable) {
+          bloodTable.destroy();
+          $('#bloodTable tbody').empty();
+        }
+
+        bloodTable = $('#bloodTable').DataTable({
+          paging: true,
+          searching: true,
+          info: false,
+          lengthChange: false,
+          order: [[0, "asc"]],
+          language: {
+            searchPlaceholder: "Search donors..."
+          },
+          ajax: {
+            url: apiUrl,
+            dataSrc: '',
+            headers: {
+              'Authorization': 'Bearer ' + token
+            },
+            error: function(xhr, error, thrown) {
+              console.error("DataTables Error:", error, thrown, xhr);
+              if (xhr.status === 401 || xhr.status === 403) {
+                alert("You are not authorized. Please log in again.");
+                localStorage.removeItem('token');
+                window.location.href = '/login.html';
+              } else {
+                alert("Failed to load blood donor data. Please try again later.");
+              }
+            }
+          },
+          columns: [
+            { data: 'name', className: 'clickable-name' },
+            { data: 'bloodGroup' },
+            { data: 'department' },
+            { data: 'location' },
+            {
+              data: 'email',
+              render: function(data) {
+                return `<a href="mailto:${data}">${data}</a>`;
+              }
+            },
+            { data: 'phone' },
+            {
+              data: null,
+              render: function(data, type, row) {
+                const socialsTd = $('<td class="social-icons"></td>');
+                if (row.facebook) {
+                  socialsTd.append($('<a>')
+                    .attr({
+                      href: row.facebook,
+                      target: '_blank',
+                      rel: 'noopener noreferrer',
+                      'aria-label': 'Facebook profile of ' + row.name
+                    })
+                    .html('<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="w-5 h-5"><path d="M22 12.07C22 6.5 17.5 2 12 2S2 6.5 2 12.07c0 5 3.66 9.13 8.44 9.9v-7h-2.54v-3h2.54v-2.29c0-2.5 1.5-3.88 3.77-3.88 1.09 0 2.23.2 2.23.2v2.46h-1.25c-1.23 0-1.61.76-1.61 1.54v1.87h2.74l-.44 3h-2.3v7c4.78-.77 8.44-4.9 8.44-9.9z"/></svg>'));
+                }
+                if (row.instagram) {
+                  socialsTd.append($('<a>')
+                    .attr({
+                      href: row.instagram,
+                      target: '_blank',
+                      rel: 'noopener noreferrer',
+                      'aria-label': 'Instagram profile of ' + row.name
+                    })
+                    .html('<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" class="w-5 h-5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37a4 4 0 11-7.93 1.13 4 4 0 017.93-1.13z"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/></svg>'));
+                }
+                if (row.linkedin) {
+                  socialsTd.append($('<a>')
+                    .attr({
+                      href: row.linkedin,
+                      target: '_blank',
+                      rel: 'noopener noreferrer',
+                      'aria-label': 'LinkedIn profile of ' + row.name
+                    })
+                    .html('<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="w-5 h-5"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>'));
+                }
+                return socialsTd.html() || 'N/A';
+              },
+              orderable: false,
+              searchable: false
+            }
+          ]
+        });
+
+        $('#bloodTable tbody').on('click', 'td.clickable-name', function() {
+          const tr = $(this).closest('tr');
+          const data = bloodTable.row(tr).data();
+
+          if (data) {
+            modalImg.attr('src', data.photo || 'Resources/default-profile.jpg');
+            modalImg.attr('alt', data.name);
+            modalTitle.textContent = data.name;
+
+            let descHTML = `
+              <p><strong>Blood Group:</strong> ${data.bloodGroup}</p>
+              <p><strong>Department:</strong> ${data.department}</p>
+              <p><strong>Location:</strong> ${data.location}</p>
+              <p><strong>Email:</strong> <a href="mailto:${data.email}">${data.email}</a></p>
+              <p><strong>Phone:</strong> ${data.phone || 'N/A'}</p>
+              <p><strong>Socials:</strong></p>
+              <p id="modalSocials"></p>`;
+
+            modalDesc.html(descHTML);
+
+            const modalSocials = $('#modalSocials');
+            modalSocials.empty();
+            const createSocialLink = (url, label, svg) => {
+              if (url) {
+                modalSocials.append($('<a>')
+                  .attr({
+                    href: url,
+                    target: '_blank',
+                    rel: 'noopener noreferrer',
+                    title: label,
+                    style: 'margin-right: 10px'
+                  })
+                  .html(svg));
+              }
+            };
+
+            createSocialLink(data.facebook, 'Facebook', '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="w-6 h-6"><path d="M22 12.07C22 6.5 17.5 2 12 2S2 6.5 2 12.07c0 5 3.66 9.13 8.44 9.9v-7h-2.54v-3h2.54v-2.29c0-2.5 1.5-3.88 3.77-3.88 1.09 0 2.23.2 2.23.2v2.46h-1.25c-1.23 0-1.61.76-1.61 1.54v1.87h2.74l-.44 3h-2.3v7c4.78-.77 8.44-4.9 8.44-9.9z"/></svg>');
+            createSocialLink(data.instagram, 'Instagram', '<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" class="w-6 h-6"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37a4 4 0 11-7.93 1.13 4 4 0 017.93-1.13z"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/></svg>');
+            createSocialLink(data.linkedin, 'LinkedIn', '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="w-6 h-6"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>');
+
+            if (modalSocials.children().length === 0) {
+              modalSocials.text('N/A');
+            }
+
+            modal.addClass('active');
+          }
+        });
+      }
+
+      // Initial fetch when the page loads
+      fetchBloodDonors();
+
+      // On filter changes, re-fetch and redraw table
+      $('#filterBloodGroup, #filterDepartment, #filterLocation').on('change keyup', function() {
+        fetchBloodDonors();
+      });
+
+      // Modal references
+      const modal = $('#donorModal');
+      const modalImg = $('#modalImg');
+      const modalTitle = $('#modalTitle');
+      const modalDesc = $('#modalDesc');
+      const modalCloseBtn = $('.modal-close');
+
+      modalCloseBtn.on('click', () => {
+        modal.removeClass('active');
+      });
+
+      modal.on('click', (e) => {
+        if (e.target === modal[0]) {
+          modal.removeClass('active');
+        }
+      });
+
+      // Logout functionality
+      $('#logoutButton').on('click', function() {
+        localStorage.removeItem('token');
+        alert('You have been logged out.');
+        window.location.href = '/login.html';
+      });
+    });
+  </script>
+</body>
+</html>

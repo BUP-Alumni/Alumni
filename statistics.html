@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BUP Alumni - Statistics</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-size: 13px;
+            color: #2d3748;
+            background: url('Resources/sage.jpg') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            line-height: 1.3;
+        }
+        header .logo-text {
+            font-weight: 700;
+            font-size: 0.875rem;
+            color: #276749;
+            user-select: none;
+        }
+        nav ul li a {
+            color: #2f855a;
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 0.2rem;
+            transition: color 0.3s ease;
+            font-size: 0.875rem;
+        }
+        nav ul li a:hover {
+            color: #22543d;
+        }
+        nav ul li a::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #22543d;
+            transition: width 0.3s ease;
+        }
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        footer {
+            font-size: 0.85rem;
+            margin-top: 1rem;
+            padding: 0.8rem 1rem;
+            background-color: #276749;
+        }
+        footer a svg {
+            fill: currentColor;
+            transition: color 0.3s ease;
+        }
+        footer a:hover svg {
+            color: #9ae6b4;
+        }
+        footer p {
+            color: white;
+            user-select: none;
+            margin-top: 0.5rem;
+        }
+
+        main {
+            max-width: 960px;
+            margin: 4rem auto 3rem;
+            background: rgba(255 255 255 / 0.9);
+            padding: 1.5rem 2rem 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #276749;
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        /* Section Titles */
+        .section-title {
+            color: #276749;
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 2px solid #48bb78;
+            padding-bottom: 0.25rem;
+            width: fit-content;
+        }
+
+        /* Chart container for responsiveness */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 280px; /* Fixed height for consistency */
+            margin-bottom: 2rem;
+        }
+
+        /* Cards for mentorship and blood bank stats */
+        .stats-card {
+            background-color: #276749;
+            color: white;
+            border-radius: 0.5rem;
+            padding: 1rem 1.5rem;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+            text-align: center;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: background-color 0.3s ease;
+        }
+        .stats-card:hover {
+            background-color: #22543d;
+        }
+
+        /* Layout containers */
+        .top-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .dept-chart-wrapper {
+            width: 60%;
+        }
+        .event-chart-wrapper {
+            width: 35%;
+        }
+        .batch-chart-wrapper {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Grid layout for bottom stats */
+        .grid-2-cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .loading-message, .error-message {
+            text-align: center;
+            padding: 20px;
+            font-size: 1.1rem;
+            color: #4a5568;
+            display: none; /* Hidden by default, shown by JS */
+        }
+        .error-message {
+            color: #e53e3e;
+        }
+
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .top-row {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            .dept-chart-wrapper,
+            .event-chart-wrapper {
+                width: 100%;
+            }
+            .batch-chart-wrapper {
+                max-width: 100%;
+            }
+            .grid-2-cols {
+                grid-template-columns: 1fr;
+            }
+            main {
+                margin: 2rem 1rem 3rem;
+                padding: 1rem 1rem 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="flex justify-between items-center p-4 md:px-12 bg-white shadow sticky top-0 z-50">
+        <div class="flex items-center space-x-2">
+            <a href="index.html" aria-label="BUP Alumni Home">
+                <img src="Resources/BUPLOGO.png" alt="BUP Logo" class="h-10 w-auto" />
+            </a>
+            <span class="logo-text">BUP Alumni</span>
+        </div>
+        <nav>
+            <ul class="flex space-x-6 font-semibold">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="signup.html">Signup</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="statistics.html" class="underline decoration-green-700 decoration-2">Statistics</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <h1>Alumni Statistics Overview</h1>
+
+        <div class="loading-message" id="loadingMessage">Loading statistics...</div>
+        <div class="error-message" id="errorMessage" style="display: none;"></div>
+
+        <div id="statsContent" style="display: none;">
+            <div class="top-row">
+                <!-- Alumni Count by Department -->
+                <section class="dept-chart-wrapper">
+                    <h2 class="section-title">Alumni Count by Department</h2>
+                    <div class="chart-container">
+                        <canvas id="deptChart"></canvas>
+                    </div>
+                </section>
+
+                <!-- Event Attendance -->
+                <section class="event-chart-wrapper">
+                    <h2 class="section-title">Event Attendance</h2>
+                    <div class="chart-container">
+                        <canvas id="eventChart"></canvas>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Alumni by Batch / Year -->
+            <section class="batch-chart-wrapper">
+                <h2 class="section-title">Alumni by Batch / Year</h2>
+                <div class="chart-container">
+                    <canvas id="batchChart"></canvas>
+                </div>
+            </section>
+
+            <div class="grid-2-cols">
+                <!-- Mentorship Program Usage -->
+                <section>
+                    <h2 class="section-title">Mentorship Program Usage</h2>
+                    <div class="stats-card">
+                        Total Mentorships: <span id="totalMentorships">0</span><br />
+                        Active Mentors: <span id="activeMentors">0</span><br />
+                        Avg. Sessions per Mentor: <span id="avgSessions">0</span>
+                    </div>
+                </section>
+
+                <!-- Blood Bank Donors by Blood Group -->
+                <section>
+                    <h2 class="section-title">Blood Bank Donors by Blood Group</h2>
+                    <div class="chart-container">
+                        <canvas id="bloodChart"></canvas>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-green-900 text-white py-4 mt-12">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center px-4">
+            <div class="flex space-x-6 mb-4 md:mb-0">
+                <a href="https://www.facebook.com/BUPOfficialPage/" aria-label="Facebook" class="hover:text-green-400 transition" target="_blank" rel="noopener">
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M22 12.07C22 6.5 17.5 2 12 2S2 6.5 2 12.07c0 5 3.66 9.13 8.44 9.9v-7h-2.54v-3h2.54v-2.29c0-2.5 1.5-3.88 3.77-3.88 1.09 0 2.23.2 2.23.2v2.46h-1.25c-1.23 0-1.61.76-1.61 1.54v1.87h2.74l-.44 3h-2.3v7c4.78-.77 8.44-4.9 8.44-9.9z"/></svg>
+                </a>
+                <a href="https://www.instagram.com/bup_uni/" aria-label="Instagram" class="hover:text-green-400 transition" target="_blank" rel="noopener"></a>
+                <a href="https://www.bup.edu.bd/" aria-label="BUP Official Website" class="hover:text-green-400 transition" target="_blank" rel="noopener">
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm7.93 8h-3.12a15.43 15.43 0 00-1.2-3.24 8 8 0 014.32 3.24zm-7.93-6a8.07 8.07 0 012.63.44A14.31 14.31 0 0012 8c-.27-1.37-1.28-3.62-2.49-5.36A8.11 8.11 0 0112 4zm-4.32 1.14A15.21 15.21 0 008.12 10H5a7.9 7.9 0 012.68-4.86zm-2.68 6h3.1a14.7 14.7 0 001.15 4.27A8 8 0 014 13.14zm6.32 6.86a14.68 14.68 0 01-2.6-4.13c1.56.02 3.2-.05 4.84-.22a14.93 14.93 0 01-2.24 4.35zm1.88-6.42c-1.56.14-3.21.18-4.85.22a14.39 14.39 0 004.85-7.42 14.62 14.62 0 00-.01 7.18zm-2.68-8.91a15.26 15.26 0 013.14-2.62 7.91 7.91 0 00-3.14 2.62zM12 20a7.91 7.91 0 003.17-.67 14.92 14.92 0 01-3.17-3.92zm5.21-3.35a15.34 15.34 0 001.7-3.6h3.07a7.87 7.87 0 01-4.77 3.6z"/>
+                    </svg>
+                </a>
+            </div>
+            <p class="text-sm select-none">&copy; 2025 BUP Alumni. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Chart.js scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', async function() {
+            const loadingMessage = document.getElementById('loadingMessage');
+            const errorMessage = document.getElementById('errorMessage');
+            const statsContent = document.getElementById('statsContent');
+
+            // Show loading message initially
+            loadingMessage.style.display = 'block';
+
+            // Function to fetch data from API (no authentication needed now)
+            async function fetchData(url) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'GET',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
+                    });
+
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
+                    }
+                    return await response.json();
+                } catch (error) {
+                    console.error(`Error fetching from ${url}:`, error);
+                    errorMessage.textContent = `Failed to load data from ${url.split('/').pop().replace('-', ' ')}: ${error.message}`;
+                    errorMessage.style.display = 'block';
+                    return null;
+                }
+            }
+
+            // Fetch all data concurrently
+            const [
+                alumniByDeptData,
+                alumniByBatchData,
+                bloodDonorsData,
+                mentorshipSummaryData
+            ] = await Promise.all([
+                fetchData('http://localhost:3000/api/statistics/alumni-by-department'),
+                fetchData('http://localhost:3000/api/statistics/alumni-by-batch'),
+                fetchData('http://localhost:3000/api/statistics/blood-donors-by-group'),
+                fetchData('http://localhost:3000/api/statistics/mentorship-summary')
+            ]);
+
+            // Hide loading message
+            loadingMessage.style.display = 'none';
+
+            // Proceed only if all essential data is fetched
+            if (alumniByDeptData && alumniByBatchData && bloodDonorsData && mentorshipSummaryData) {
+                statsContent.style.display = 'block';
+
+                // --- Alumni Count by Department Bar Chart ---
+                const deptCtx = document.getElementById('deptChart').getContext('2d');
+                new Chart(deptCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: alumniByDeptData.map(d => d.department), // Dynamically populated
+                        datasets: [{
+                            label: 'Alumni Count',
+                            data: alumniByDeptData.map(d => d.count),    // Dynamically populated
+                            backgroundColor: '#276749',
+                            borderRadius: 4,
+                            borderSkipped: false
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        animation: {duration: 1200, easing: 'easeInOutQuad'},
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {stepSize: 20},
+                                grid: {color: '#e0f2f1'}
+                            },
+                            x: {
+                                grid: {display: false},
+                                ticks: {
+                                    maxRotation: 60,
+                                    minRotation: 30,
+                                    autoSkip: false,
+                                    maxTicksLimit: 10
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {display: false},
+                            tooltip: {
+                                backgroundColor: '#22543d',
+                                titleColor: 'white',
+                                bodyColor: 'white',
+                                cornerRadius: 4
+                            }
+                        }
+                    }
+                });
+
+                // --- Alumni by Batch / Year Line Chart ---
+                const batchCtx = document.getElementById('batchChart').getContext('2d');
+                new Chart(batchCtx, {
+                    type: 'line',
+                    data: {
+                        labels: alumniByBatchData.map(d => d.batch), // Dynamically populated
+                        datasets: [{
+                            label: 'Alumni Graduated',
+                            data: alumniByBatchData.map(d => d.count),    // Dynamically populated
+                            fill: true,
+                            backgroundColor: 'rgba(39, 103, 73, 0.3)',
+                            borderColor: '#276749',
+                            borderWidth: 3,
+                            tension: 0.3,
+                            pointRadius: 4,
+                            pointBackgroundColor: '#22543d'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        animation: {duration: 1200, easing: 'easeInOutQuad'},
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: {color: '#e0f2f1'}
+                            },
+                            x: {
+                                grid: {display: false}
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                labels: {color: '#276749', font: {weight: '700'}}
+                            },
+                            tooltip: {
+                                backgroundColor: '#22543d',
+                                titleColor: 'white',
+                                bodyColor: 'white',
+                                cornerRadius: 4
+                            }
+                        }
+                    }
+                });
+
+                // --- Event Attendance Pie Chart (HARDCODED - as per request) ---
+                const eventCtx = document.getElementById('eventChart').getContext('2d');
+                new Chart(eventCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Alumni', 'Students', 'Faculty', 'Guests'],
+                        datasets: [{
+                            data: [120, 90, 40, 30], // Still hardcoded
+                            backgroundColor: ['#276749', '#48bb78', '#9ae6b4', '#c6f6d5'],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        animation: {duration: 1000, easing: 'easeInOutQuad'},
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: {color: '#276749', font: {weight: '700'}}
+                            },
+                            tooltip: {
+                                backgroundColor: '#22543d',
+                                titleColor: 'white',
+                                bodyColor: 'white',
+                                cornerRadius: 4
+                            }
+                        }
+                    }
+                });
+
+                // --- Mentorship Program Usage (Stats Card) ---
+                document.getElementById('totalMentorships').textContent = mentorshipSummaryData.totalMentorships;
+                document.getElementById('activeMentors').textContent = mentorshipSummaryData.activeMentors;
+                document.getElementById('avgSessions').textContent = mentorshipSummaryData.avgSessions;
+
+
+                // --- Blood Bank Donors Horizontal Bar Chart ---
+                const bloodCtx = document.getElementById('bloodChart').getContext('2d');
+                new Chart(bloodCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: bloodDonorsData.map(d => d.bloodgroup), // Dynamically populated
+                        datasets: [{
+                            label: 'Donor Count',
+                            data: bloodDonorsData.map(d => d.count),    // Dynamically populated
+                            backgroundColor: '#48bb78',
+                            borderRadius: 4,
+                            borderSkipped: false
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        animation: {duration: 1200, easing: 'easeInOutQuad'},
+                        scales: {
+                            x: {
+                                beginAtZero: true,
+                                grid: {color: '#e0f2f1'}
+                            },
+                            y: {
+                                grid: {display: false}
+                            }
+                        },
+                        plugins: {
+                            legend: {display: false},
+                            tooltip: {
+                                backgroundColor: '#22543d',
+                                titleColor: 'white',
+                                bodyColor: 'white',
+                                cornerRadius: 4
+                            }
+                        }
+                    }
+                });
+
+            } else {
+                // If any data fetch failed, errorMessage should already be visible
+                if (errorMessage.textContent === '') {
+                    errorMessage.textContent = 'Failed to load all statistics data. Please ensure the server is running correctly.';
+                }
+                errorMessage.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

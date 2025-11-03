@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BUP Alumni - Alumni Dashboard</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      color: #2d3748;
+      background: url('Resources/sage.jpg') no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      line-height: 1.3;
+    }
+    header {
+      background-color: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+    .logo-text {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #276749;
+      user-select: none;
+    }
+    nav ul {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    nav ul li a {
+      color: #2f855a;
+      position: relative;
+      padding: 0.25rem 0;
+      transition: color 0.3s ease;
+    }
+    nav ul li a:hover,
+    nav ul li a:focus {
+      color: #22543d;
+    }
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -3px;
+      left: 0;
+      background-color: #22543d;
+      transition: width 0.3s ease;
+    }
+    nav ul li a:hover::after,
+    nav ul li a:focus::after {
+      width: 100%;
+    }
+
+    .notification-bell {
+      position: relative;
+  cursor: pointer;
+  color: #276749;
+  font-size: 1.5rem;
+  user-select: none;
+  display: flex;
+  align-items: center;
+}
+.notification-bell:hover {
+  color: #22543d;
+}
+.notification-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: #c53030;
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border-radius: 9999px;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  user-select: none;
+}
+
+
+    main {
+      max-width: 960px;
+      margin: 2.5rem auto 3rem;
+      background: rgba(255 255 255 / 0.9);
+      padding: 2rem 2.5rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      min-height: 60vh;
+    }
+    main h1 {
+      color: #276749;
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    main p {
+      font-size: 0.9rem;
+      color: #2d3748;
+      line-height: 1.5;
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: auto;
+      font-size: 0.85rem;
+      margin-top: 1rem;
+      padding: 0.8rem 1rem;
+      background-color: #276749;
+    }
+    footer a svg {
+      fill: currentColor;
+      transition: color 0.3s ease;
+    }
+    footer a:hover svg {
+      color: #9ae6b4;
+    }
+    footer p {
+      color: white;
+      user-select: none;
+      margin-top: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="relative flex items-center p-4 md:px-12">
+    <a href="index.html" aria-label="BUP Alumni Home" class="flex items-center space-x-2">
+      <img src="Resources/BUPLOGO.png" alt="BUP Logo" class="h-10 w-auto" />
+      <span class="logo-text">BUP Alumni</span>
+    </a>
+  
+    <nav aria-label="Alumni navigation" class="flex-1">
+      <ul>
+        <li><a href="studentdetails.html">My Profile</a></li>
+        <li><a href="events_for_alumni.html">Events for Alumni</a></li>
+        <li><a href="alumnidetails_for_alumni.html">Alumni Details</a></li>
+        <li><a href="studentdetails_for_alumni.html">Student Details</a></li>
+        <li><a href="mentorship_alumni.html">Mentorship</a></li>
+        <li><a href="bloodbank.html">Blood Bank</a></li>
+        <li><a href="livechat.html">Live Chatbox</a></li>
+      </ul>
+    </nav>
+  
+    <div class="flex items-center space-x-4"> <!-- Flex container for bell and button -->
+      <div class="notification-bell" aria-label="Notifications" role="button" tabindex="0">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 10-12 0v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+        </svg>
+        <span class="notification-badge" aria-live="polite" aria-atomic="true">3</span>
+      </div>
+      <button id="logoutButton" class="bg-red-600 hover:bg-red-700 text-white font-semibold px-4 py-2 rounded">Logout</button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <h1 id="welcomeMessage">Welcome, Alumni!</h1>
+    <div id="errorMessage" style="display: none; color: red;"></div>
+    <p>This is your dashboard where you can find the latest updates and navigate to your specific alumni services.</p>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-green-900 text-white py-4 mt-12">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center px-4">
+      <div class="flex space-x-6 mb-4 md:mb-0">
+        <a href="https://www.facebook.com/BUPOfficialPage/" aria-label="Facebook" class="hover:text-green-400 transition" target="_blank" rel="noopener">
+          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M22 12.07C22 6.5 17.5 2 12 2S2 6.5 2 12.07c0 5 3.66 9.13 8.44 9.9v-7h-2.54v-3h2.54v-2.29c0-2.5 1.5-3.88 3.77-3.88 1.09 0 2.23.2 2.23.2v2.46h-1.25c-1.23 0-1.61.76-1.61 1.54v1.87h2.74l-.44 3h-2.3v7c4.78-.77 8.44-4.9 8.44-9.9z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/bup_uni/" aria-label="Instagram" class="hover:text-green-400 transition" target="_blank" rel="noopener">
+          <svg class="w-6 h-6 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect x="3" y="3" width="18" height="18" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="18.5" cy="5.5" r="1.5" fill="none" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </a>
+        <a href="https://www.bup.edu.bd/" aria-label="BUP Official Website" class="hover:text-green-400 transition" target="_blank" rel="noopener">
+          <svg class="w-6 h-6 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M2 12h20M12 2a15 15 0 010 20M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </a>
+      </div>
+      <p class="text-sm select-none">© 2025 BUP Alumni. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const token = localStorage.getItem('token');
+      if (!token) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      try {
+        const response = await fetch('http://localhost:3000/api/me', {
+          method: 'GET',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          }
+        });
+        const userData = await response.json();
+        if (response.ok) {
+          document.getElementById('welcomeMessage').textContent = `Welcome, ${userData.name}!`;
+        } else {
+          throw new Error('Failed to load profile data');
+        }
+      } catch (error) {
+        console.error('Error fetching profile:', error);
+        const errorMessage = document.getElementById('errorMessage');
+        if (errorMessage) {
+          errorMessage.textContent = 'Could not load profile data. Please try again later.';
+          errorMessage.style.display = 'block';
+        }
+      }
+
+      // Logout functionality
+      document.getElementById('logoutButton').addEventListener('click', () => {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        window.location.href = 'login.html';
+      });
+    });
+  </script>
+</body>
+</html>
